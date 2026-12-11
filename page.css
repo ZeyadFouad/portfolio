@@ -72,3 +72,5 @@ table.tb th{font:600 13px "JetBrains Mono",monospace;color:var(--mut)}
 html:not([lang=ar]) article[lang=ar]{display:none}
 article[lang=ar] h1,article[lang=ar] h2{font-family:"Aref Ruqaa",serif}
 article[lang=ar] code{direction:ltr;unicode-bidi:isolate}
+
+.win img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--bd)}
