@@ -51,7 +51,7 @@ main,header,footer{position:relative;z-index:1}
 [lang=ar] .btn,[lang=ar] .pill nav a,[lang=ar] .say,[lang=ar] .stk,[lang=ar] .wins b,[lang=ar] .obj .tag{font-family:"Aref Ruqaa",serif;font-weight:500}
 [lang=ar] .mono{font-family:var(--mono)}
 [lang=ar] .sg h3,[lang=ar] .mono[data-i]{font-family:"Amiri",serif;letter-spacing:0;font-weight:700}[lang=ar] .sg h3{font-size:17px}[lang=ar] p.mono[data-i]{font-size:15px}
-[lang=ar] .sg li,[lang=ar] .mc .tags span,[lang=ar] .pipe span,[lang=ar] .foot .mail{unicode-bidi:isolate;direction:ltr}
+[lang=ar] .pipe,[lang=ar] .sg li,[lang=ar] .mc .tags span,[lang=ar] .pipe span,[lang=ar] .foot .mail{unicode-bidi:isolate;direction:ltr}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -258,21 +258,46 @@ main,header,footer{position:relative;z-index:1}
 </section>
 
 <style>
-.skills{padding:10vh 0}
-.sgrid{margin-top:28px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.sg{padding:20px;border-radius:18px;border:1px solid var(--bd);background:var(--card)}
-.sg h3{font:600 13px var(--mono);color:var(--mut);letter-spacing:.02em}
-.sg ul{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-.sg li{font-size:14px;padding:5px 10px;border-radius:999px;border:1px solid var(--bd);background:var(--bg)}
-@media (max-width:1000px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:560px){.sgrid{grid-template-columns:minmax(0,1fr)}}
+.skills{padding:12vh 0}
+.sgrid{margin-top:32px;display:grid;grid-template-columns:1.25fr 1fr 1fr;grid-template-rows:auto auto;gap:16px}
+.sg{position:relative;overflow:hidden;padding:26px;border-radius:22px;border:1px solid var(--bd);background:var(--card2);transition:transform .3s,border-color .3s}
+.sg:hover{transform:translateY(-4px);border-color:var(--acc)}
+.sg::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--acc)}
+.sg::after{content:"";position:absolute;width:220px;height:220px;right:-80px;top:-90px;border-radius:50%;background:var(--acc);opacity:.10;filter:blur(30px);pointer-events:none}
+.sg.ai{grid-row:span 2;--acc:var(--lilac)}.sg.web{--acc:var(--blue)}.sg.cloud{--acc:#14b8a6}.sg.lang{grid-column:span 2;--acc:var(--lime)}
+.sg .hd{display:flex;align-items:center;gap:12px}
+.sg .ic{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc);flex:none}
+.sg .ic svg{width:22px;height:22px}
+.sg h3{font:700 22px/1.1 var(--px)}
+.sg .ds{margin-top:12px;color:var(--mut);font-size:15px;line-height:1.5;max-width:40ch}
+.sg ul{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.sg li{font:500 13px var(--mono);padding:7px 12px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);transition:border-color .2s,color .2s}
+.sg li:hover{border-color:var(--acc);color:var(--acc)}
+.sg.ai li{font-size:14px;padding:9px 14px}
+.sg.ai{display:flex;flex-direction:column}.sg .used{margin-top:auto;padding-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;border-top:1px dashed var(--line2);margin-top:auto}
+.sg .used .mono{color:var(--mut)}.sg .used a{font:700 18px var(--px);text-decoration:none;color:var(--ink)}.sg .used a:hover{color:var(--acc)}
+.sg.ai ul{margin-bottom:22px}
+[lang=ar] .sg li[data-i]{font-family:"Amiri",serif;font-size:15px;direction:rtl}
+[lang=ar] .sg h3{font-family:"Aref Ruqaa",serif;font-size:24px}
+@media (max-width:1000px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.sg.ai{grid-row:auto;grid-column:span 2}.sg.lang{grid-column:span 2}}
+@media (max-width:600px){.sgrid{grid-template-columns:minmax(0,1fr)}.sg.ai,.sg.lang{grid-column:auto}}
 </style>
 <section class="skills" id="skills" aria-label="Skills">
 <div class="wrap"><p class="mono" data-i="pStack">/stack</p><h2 class="h2" style="margin-top:12px;font-size:clamp(36px,5vw,64px)" data-i="skH">What I work with</h2>
 <div class="sgrid">
-<div class="sg"><h3 data-i="sk1">AI &amp; ML</h3><ul><li>PyTorch</li><li>Hugging Face</li><li>scikit-learn</li><li>XGBoost</li><li>LightGBM</li><li>CatBoost</li><li>SHAP</li><li>RAG</li><li data-i="tLlmApi">LLM APIs</li></ul></div>
-<div class="sg"><h3 data-i="sk2">Web</h3><ul><li>TypeScript</li><li>Next.js</li><li>React</li><li>Supabase</li><li>ASP.NET Core</li><li>Three.js</li><li>GSAP</li></ul></div>
-<div class="sg"><h3 data-i="sk3">Cloud &amp; tools</h3><ul><li>Google Cloud Storage</li><li>AWS</li><li>Vercel</li><li>Linux</li><li>Git</li><li>Streamlit</li></ul></div>
-<div class="sg"><h3 data-i="sk4">Languages</h3><ul><li>Python</li><li>TypeScript</li><li>C++</li><li>C#</li><li>SQL</li><li data-i="sk5">Arabic + English</li></ul></div>
+<div class="sg ai"><div class="hd"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="6" r="2"/><circle cx="5" cy="18" r="2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="6" r="2"/><circle cx="19" cy="18" r="2"/><path d="M7 7l3.3 3.6M7 17l3.3-3.6M13.8 10.6L17 7M13.8 13.4L17 17"/></svg></span><h3 data-i="sk1">AI &amp; ML</h3></div>
+<p class="ds" data-i="skd1">Training models, building retrieval, and making them explain their decisions.</p>
+<ul><li>PyTorch</li><li>Hugging Face</li><li>scikit-learn</li><li>XGBoost</li><li>LightGBM</li><li>CatBoost</li><li>SHAP</li><li>RAG</li><li data-i="tLlmApi">LLM APIs</li></ul>
+<div class="used"><span class="mono" data-i="skUsed">used in</span><a href="#work">Tamkeen</a><a href="#work">Nexus RAG</a><a href="#work">X-STACK</a></div></div>
+<div class="sg web"><div class="hd"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span><h3 data-i="sk2">Web</h3></div>
+<p class="ds" data-i="skd2">Full-stack apps, from the API to the screen.</p>
+<ul><li>TypeScript</li><li>Next.js</li><li>React</li><li>Supabase</li><li>ASP.NET Core</li><li>Three.js</li><li>GSAP</li></ul></div>
+<div class="sg cloud"><div class="hd"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.2 9.1 4.5 4.5 0 0 0 7 18z"/></svg></span><h3 data-i="sk3">Cloud &amp; tools</h3></div>
+<p class="ds" data-i="skd3">Shipping, hosting and keeping it running.</p>
+<ul><li>Google Cloud Storage</li><li>AWS</li><li>Vercel</li><li>Linux</li><li>Git</li><li>Streamlit</li></ul></div>
+<div class="sg lang"><div class="hd"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7l5 5-5 5M12 18h8"/></svg></span><h3 data-i="sk4">Languages</h3></div>
+<p class="ds" data-i="skd4">What I write code in, and the languages I speak.</p>
+<ul><li>Python</li><li>TypeScript</li><li>C++</li><li>C#</li><li>SQL</li><li data-i="sk5">Arabic + English</li></ul></div>
 </div></div>
 </section>
 <style>
@@ -348,7 +373,7 @@ main,header,footer{position:relative;z-index:1}
 <div class="bar"><span data-i="cvT">CV, December 2026</span><span style="display:flex;gap:8px"><a href="./media/Zeyad_Fouad_CV.pdf" download data-i="cvReq">Download PDF</a><button type="button" id="cvx" data-i="close">Close</button></span></div>
 <img src="media/cv.jpg" alt="Zeyad Fouad's one-page CV" loading="lazy">
 </div></div>
-<script src="./app.js?v=8b8ca876" defer></script>
+<script src="./app.js?v=3a656b76" defer></script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
