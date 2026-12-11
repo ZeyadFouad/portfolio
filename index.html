@@ -4,6 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Zeyad Fouad</title>
+<meta name="description" content="Zeyad Fouad: AI engineering student building LLM, RAG and full-stack products in Arabic and English. 1st place, FIKRA 2026.">
+<link rel="icon" href="./favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<meta name="theme-color" content="#09090b">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://zeyadfouad.vercel.app/">
+<meta property="og:title" content="Zeyad Fouad, AI engineer in progress">
+<meta property="og:description" content="I build AI products end to end, from the model to the screen. 1st place, FIKRA 2026.">
+<meta property="og:image" content="https://zeyadfouad.vercel.app/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://zeyadfouad.vercel.app/og.png">
 <meta name="claude:search" content="A one-page portfolio for an AI engineering student, in a blueprint style with a giant pixel headline and a 3D point-cloud orb that follows the pointer. Agent cursors assemble the hero on load, and scroll scenes scatter project cards, grow a chip into an experience panel, slide a sentence with stickers, and stack notes. Light and dark modes. Also called a personal website or developer portfolio.">
 <script>try{var d=document.documentElement,t=d.dataset.themeSet||localStorage.getItem("zf-theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");d.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -17,16 +29,17 @@
 *{box-sizing:border-box;min-width:0}
 html,body{overflow-x:clip}html{scroll-padding-top:90px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans);transition:background-color .35s,color .35s;
- background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;background-attachment:fixed}
+ }
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;transform:translateZ(0)}
 a{color:inherit}a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:8px}
 h1,h2,h3,p{margin:0}
 .wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,20px)}
 .mono{font-family:var(--mono);font-size:12px;letter-spacing:.02em;color:var(--mut)}
 .px{font-family:var(--px);font-weight:700;letter-spacing:-.01em;line-height:.86}
 .h2{font-family:var(--px);font-weight:700;font-size:clamp(44px,7vw,96px);line-height:.9}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:600 15px var(--sans);text-decoration:none;border:1px solid var(--bd);background:var(--card);backdrop-filter:blur(10px);transition:transform .2s,background-color .2s,color .2s}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font:600 15px var(--sans);text-decoration:none;border:1px solid var(--bd);background:var(--card);transition:transform .2s,background-color .2s,color .2s}
 .btn:hover{transform:translateY(-2px)}.btn.p{background:var(--ink);color:var(--bg);border-color:transparent}.btn.p:hover{background:var(--blue);color:#fff}
-#gl{position:fixed;inset:0;z-index:0;pointer-events:none}
+#gl{position:fixed;inset:0;z-index:0;pointer-events:none;transform:translateZ(0)}
 main,header,footer{position:relative;z-index:1}
 [lang=ar] body{font-family:"Amiri",serif;font-size:19px;line-height:1.75}
 [lang=ar] .px,[lang=ar] .h2,[lang=ar] .pc h3,[lang=ar] .panel h3,[lang=ar] .note b,[lang=ar] .now-line,[lang=ar] .track,[lang=ar] .chip{font-family:"Aref Ruqaa",serif;font-weight:700;letter-spacing:0;line-height:1.15}
@@ -195,11 +208,11 @@ main,header,footer{position:relative;z-index:1}
 <div class="about-in">
 <div class="wrap"><p class="mono">/about</p></div>
 <div class="track" id="track">
-<span data-i="t1">AI student at APU</span><span class="stk" style="--r:-6deg"><i style="background:var(--lime)">KL</i><span data-i="t2">Kuala Lumpur</span></span>
-<span data-i="t3">who builds</span><span class="stk" style="--r:5deg"><i style="background:var(--lilac)">ع</i><span data-i="t4">Arabic + English</span></span>
-<span data-i="t5">from model to screen,</span><span class="stk" style="--r:-4deg"><i style="background:var(--blue);color:#fff">ML</i><span data-i="t6">ML engineer in progress</span></span>
-<span data-i="t7">and reads about empires</span><span class="stk" style="--r:6deg"><i style="background:var(--lime)">↑</i><span data-i="t8">gym most days</span></span>
-<span data-i="t9">for fun.</span>
+<span data-i="t1">I build AI products</span><span class="stk" style="--r:-6deg"><i style="background:var(--lime)">RAG</i><span data-i="t2">LLMs, RAG, agents</span></span>
+<span data-i="t3">end to end, from the model</span><span class="stk" style="--r:5deg"><i style="background:var(--blue);color:#fff">{ }</i><span data-i="t4">Full-stack intern at Raya</span></span>
+<span data-i="t5">to the API and the screen,</span><span class="stk" style="--r:-4deg"><i style="background:var(--lilac)">ع</i><span data-i="t6">Arabic + English</span></span>
+<span data-i="t7">and I ship them until</span><span class="stk" style="--r:6deg"><i style="background:var(--lime)">1</i><span data-i="t8">FIKRA 2026 winner</span></span>
+<span data-i="t9">real people use them.</span>
 </div>
 </div>
 </section>
@@ -233,12 +246,28 @@ main,header,footer{position:relative;z-index:1}
 .foot .row{margin-top:36px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .foot .mail{margin-top:18px;font:500 15px var(--mono);color:var(--mut)}
 .foot .end{margin-top:80px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid var(--bd);padding-top:20px;color:var(--mut);font-size:14px}
+
+.cf{margin-top:40px;max-width:720px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+.cf label{display:grid;gap:6px;font:500 12px var(--mono);color:var(--mut)}.cf .full{grid-column:1/-1}
+.cf input,.cf textarea{width:100%;font:400 16px var(--sans);color:var(--ink);background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;resize:vertical}
+.cf input:focus-visible,.cf textarea:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.cf-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.cf-st{font-size:14px;color:var(--mut)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+@media (max-width:600px){.cf{grid-template-columns:minmax(0,1fr)}}
 </style>
 <footer class="foot" id="contact"><div class="wrap">
 <p class="mono">/contact</p>
 <h2 class="big px" style="margin-top:14px;max-width:8ch" data-i="talk">LET'S TALK</h2>
 <div class="row"><a class="btn p" href="mailto:zeyaadfouad@gmail.com" data-i="email">Email me</a><a class="btn" href="#cv" data-cv data-i="viewCv3">CV</a><a class="btn" href="https://www.linkedin.com/in/zeyadfouad/">LinkedIn</a><a class="btn" href="https://github.com/ZeyadFouad">GitHub</a></div>
 <p class="mail">zeyaadfouad@gmail.com</p>
+<form class="cf" id="cf" action="https://formsubmit.co/zeyaadfouad@gmail.com" method="POST">
+<input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+<label><span data-i="fName">Name</span><input name="name" required maxlength="80" autocomplete="name"></label>
+<label><span data-i="fMail">Email</span><input name="email" type="email" required maxlength="120" autocomplete="email"></label>
+<label class="full"><span data-i="fMsg">Message</span><textarea name="message" required rows="4" maxlength="2000"></textarea></label>
+<div class="full cf-row"><button class="btn p" type="submit" data-i="fSend">Send message</button><p class="cf-st" id="cfst" role="status" aria-live="polite"></p></div>
+</form>
+
 <div class="end"><span>© 2026 Zeyad Fouad</span><span data-i="open">Open to AI and security internships</span></div>
 </div></footer>
 
@@ -251,7 +280,7 @@ main,header,footer{position:relative;z-index:1}
 .cvm .bar a,.cvm .bar button{color:#fff;background:rgba(255,255,255,.12);border:0;border-radius:999px;padding:10px 14px;font:600 13px var(--sans);text-decoration:none;cursor:pointer}
 </style>
 <div class="cvm" id="cvm" role="dialog" aria-modal="true" aria-label="Zeyad Fouad CV"><div class="box">
-<div class="bar"><span data-i="cvT">CV, December 2026</span><span style="display:flex;gap:8px"><a href="mailto:zeyaadfouad@gmail.com?subject=CV%20request" data-i="cvReq">Ask for the PDF</a><button type="button" id="cvx" data-i="close">Close</button></span></div>
+<div class="bar"><span data-i="cvT">CV, December 2026</span><span style="display:flex;gap:8px"><a href="./media/Zeyad_Fouad_CV.pdf" download data-i="cvReq">Download PDF</a><button type="button" id="cvx" data-i="close">Close</button></span></div>
 <img src="media/cv.jpg" alt="Zeyad Fouad's one-page CV" loading="lazy">
 </div></div>
 <script src="./app.js"></script>
