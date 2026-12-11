@@ -10,6 +10,7 @@
     document.querySelectorAll("[data-lsrc]").forEach(function (e) {
       ["src", "poster"].forEach(function (k) { var v = e.getAttribute(k); if (v) e.setAttribute(k, l === "ar" ? v.replace("-en", "-ar") : v.replace("-ar", "-en")); });
     });
+    document.querySelectorAll("[data-lhref]").forEach(function (a) { a.setAttribute("href", a.getAttribute("href").replace(/lang=(en|ar)/, "lang=" + l)); });
     var b = document.getElementById("lang"); if (b) b.textContent = l === "ar" ? "EN" : "عربي";
     try { localStorage.setItem("zf-lang", l); } catch (e) {}
   }
