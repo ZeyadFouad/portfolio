@@ -14,8 +14,8 @@ a{color:var(--blue)}
 .wrap{max-width:820px;margin:0 auto;padding:0 24px}
 .wide{max-width:1120px}
 .eyebrow{font:500 13px "JetBrains Mono",monospace;color:var(--mut)}
-h1{font:700 clamp(44px,7vw,84px)/.95 "Pixelify Sans",monospace;margin:14px 0 18px;letter-spacing:-.01em}
-h2{font:700 clamp(26px,3.4vw,36px)/1.1 "Pixelify Sans",monospace;margin:64px 0 14px}
+h1{font:700 clamp(44px,7vw,84px)/1.1 "Aref Ruqaa",serif;margin:14px 0 18px}
+h2{font:700 clamp(28px,3.6vw,40px)/1.2 "Aref Ruqaa",serif;margin:64px 0 14px}
 h3{font-size:20px;margin:28px 0 6px}
 .lead{font-size:21px;color:var(--mut);max-width:60ch}
 .badges{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
@@ -32,7 +32,7 @@ figure{margin:28px 0}figcaption{font-size:14px;color:var(--mut);margin-top:8px}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
 .card{position:relative;overflow:hidden;padding:20px;border-radius:18px;border:1px solid var(--bd);background:var(--card)}
 .card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--acc,var(--blue))}
-.card b{display:block;font:700 30px/1 "Pixelify Sans",monospace;margin-bottom:8px}
+.card b{display:block;font:700 32px/1.1 "Aref Ruqaa",serif;margin-bottom:8px}
 .card span{font-size:15px;color:var(--mut);line-height:1.5;display:block}
 ul.clean{padding-inline-start:20px}ul.clean li{margin:6px 0}
 .steps{counter-reset:s;list-style:none;padding:0}
@@ -52,4 +52,4 @@ pre{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 /* English-only articles stay left-to-right in Arabic mode */
 article[lang=en]{font:400 18px/1.7 "Schibsted Grotesk",system-ui,sans-serif;text-align:left}
-article[lang=en] h1,article[lang=en] h2{font-family:"Pixelify Sans",monospace}
+article[lang=en] h1,article[lang=en] h2{font-family:"Aref Ruqaa",serif}
