@@ -28,9 +28,9 @@
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Schibsted+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&display=swap"></noscript>
 <style>
 /* VOICE friendly, confident, few words · IDEA a blueprint that draws itself · PICTURE point-cloud orb + agent cursors · COLOUR near-black / blueprint paper, lime + lilac points, one blue · TYPE Pixelify Sans display, Schibsted Grotesk body, JetBrains Mono labels · LAYOUT pinned scroll scenes, capped 1200 */
-:root{--bg:#09090b;--bg2:#111114;--ink:#f4f4f5;--mut:#a1a1aa;--line:rgba(110,150,255,.10);--line2:rgba(110,150,255,.22);--card:rgba(24,24,28,.72);--bd:rgba(255,255,255,.09);--blue:#6d8dff;--lime:#c6f432;--lilac:#b9a5ff;--acc-ink:#0b0b0d;
+:root{--bg:#09090b;--bg2:#111114;--ink:#f4f4f5;--mut:#a1a1aa;--line:rgba(110,150,255,.10);--line2:rgba(110,150,255,.22);--card:rgba(24,24,28,.72);--card2:rgba(20,20,24,.94);--bd:rgba(255,255,255,.09);--blue:#6d8dff;--lime:#c6f432;--lilac:#b9a5ff;--acc-ink:#0b0b0d;
 --px:"Pixelify Sans",ui-monospace,monospace;--sans:"Schibsted Grotesk",ui-sans-serif,system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace}
-[data-theme=light]{--bg:#f2f4fa;--bg2:#e8ecf6;--ink:#0d1222;--mut:#4a5265;--line:rgba(37,99,235,.10);--line2:rgba(37,99,235,.24);--card:rgba(255,255,255,.78);--bd:rgba(13,18,34,.10);--blue:#2457e6;--lime:#4f7a00;--lilac:#6b4ff0;--acc-ink:#fff}
+[data-theme=light]{--bg:#f2f4fa;--bg2:#e8ecf6;--ink:#0d1222;--mut:#4a5265;--line:rgba(37,99,235,.10);--line2:rgba(37,99,235,.24);--card:rgba(255,255,255,.78);--card2:rgba(255,255,255,.95);--bd:rgba(13,18,34,.10);--blue:#2457e6;--lime:#4f7a00;--lilac:#6b4ff0;--acc-ink:#fff}
 *{box-sizing:border-box;min-width:0}
 html,body{overflow-x:clip}html{scroll-padding-top:90px}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.6 var(--sans);transition:background-color .35s,color .35s;
@@ -88,7 +88,7 @@ main,header,footer{position:relative;z-index:1}
 @keyframes blink{50%{opacity:0}}
 .acts{display:flex;flex-wrap:wrap;gap:10px}
 .obj{position:absolute;z-index:3}
-.obj .tag{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;border:1px solid var(--bd);background:var(--card);backdrop-filter:blur(12px);font-size:14px;font-weight:600;white-space:nowrap;box-shadow:0 20px 40px -24px rgba(0,0,0,.5)}
+.obj .tag{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;border:1px solid var(--bd);background:var(--card2);font-size:14px;font-weight:600;white-space:nowrap;box-shadow:0 20px 40px -24px rgba(0,0,0,.5)}
 .obj .tag i{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;font-style:normal;font:700 13px var(--px);color:var(--acc-ink)}
 .obj .frame{position:absolute;inset:-6px;border:1.5px solid var(--blue);border-radius:18px;opacity:0;pointer-events:none}
 .obj .frame::before{content:attr(data-f);position:absolute;top:-22px;left:-1px;font:500 11px var(--mono);color:#fff;background:var(--blue);padding:2px 6px;border-radius:4px 4px 4px 0}
@@ -125,7 +125,7 @@ main,header,footer{position:relative;z-index:1}
 .pipe span:nth-of-type(3)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-15px;transform:translateX(-50%)}
 .pipe i{position:absolute;left:12%;bottom:8px;width:6px;height:6px;border-radius:50%;background:var(--lilac);animation:pipeRun 2.8s linear infinite}
 @keyframes pipeRun{0%{left:10%;opacity:0}10%{opacity:1}90%{opacity:1}100%{left:88%;opacity:0}}
-.pc{position:absolute;left:50%;top:50%;width:min(340px,82vw);margin:-200px 0 0 calc(min(340px,82vw)/-2);height:400px;border-radius:22px;border:1px solid var(--bd);background:var(--card);backdrop-filter:blur(14px);padding:24px;display:flex;flex-direction:column;text-decoration:none;box-shadow:0 30px 60px -34px rgba(0,0,0,.6)}
+.pc{position:absolute;left:50%;top:50%;width:min(340px,82vw);margin:-200px 0 0 calc(min(340px,82vw)/-2);height:400px;border-radius:22px;border:1px solid var(--bd);background:var(--card2);padding:24px;display:flex;flex-direction:column;text-decoration:none;box-shadow:0 30px 60px -34px rgba(0,0,0,.6)}
 .pc .top{display:flex;justify-content:space-between;align-items:center}
 .pc h3{font:700 44px/.9 var(--px);margin-top:auto}
 .pc p{color:var(--mut);font-size:15px;margin-top:10px}
@@ -344,7 +344,7 @@ main,header,footer{position:relative;z-index:1}
 .cvm .bar{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;background:#0d1222;color:#fff;font-size:14px}
 .cvm .bar a,.cvm .bar button{color:#fff;background:rgba(255,255,255,.12);border:0;border-radius:999px;padding:10px 14px;font:600 13px var(--sans);text-decoration:none;cursor:pointer}
 </style>
-<div class="cvm" id="cvm" role="dialog" aria-modal="true" aria-label="Zeyad Fouad CV"><div class="box">
+<div class="cvm" id="cvm" role="dialog" aria-modal="true" aria-label="Zeyad Fouad CV"><div class="box" data-lenis-prevent>
 <div class="bar"><span data-i="cvT">CV, December 2026</span><span style="display:flex;gap:8px"><a href="./media/Zeyad_Fouad_CV.pdf" download data-i="cvReq">Download PDF</a><button type="button" id="cvx" data-i="close">Close</button></span></div>
 <img src="media/cv.jpg" alt="Zeyad Fouad's one-page CV" loading="lazy">
 </div></div>
