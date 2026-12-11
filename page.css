@@ -53,3 +53,22 @@ pre{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding
 /* English-only articles stay left-to-right in Arabic mode */
 article[lang=en]{font:400 18px/1.7 "Schibsted Grotesk",system-ui,sans-serif;text-align:left}
 article[lang=en] h1,article[lang=en] h2{font-family:"Aref Ruqaa",serif}
+/* pipeline / architecture flow used on case studies */
+.flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:10px;margin:26px 0}
+.flow .st{flex:1 1 150px;position:relative;padding:16px;border-radius:16px;border:1px solid var(--bd);background:var(--card);overflow:hidden}
+.flow .st::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--acc,var(--blue))}
+.flow .st b{display:block;font-size:16px;margin-bottom:4px}
+.flow .st small{display:block;font:500 12px/1.5 "JetBrains Mono",monospace;color:var(--mut);direction:ltr;unicode-bidi:isolate}
+[lang=ar] .flow .st small{text-align:right}
+.flow .ar{align-self:center;color:var(--mut);font-size:20px}
+[lang=ar] .flow .ar{transform:scaleX(-1)}
+@media (max-width:760px){.flow .ar{display:none}}
+table.tb{width:100%;border-collapse:collapse;margin:18px 0;font-size:16px}
+table.tb th,table.tb td{padding:10px 12px;border-bottom:1px solid var(--bd);text-align:start;vertical-align:top}
+table.tb th{font:600 13px "JetBrains Mono",monospace;color:var(--mut)}
+.ok{color:var(--red);font-weight:700}
+/* posts: one article per language */
+[lang=ar] article[lang=en]{display:none}
+html:not([lang=ar]) article[lang=ar]{display:none}
+article[lang=ar] h1,article[lang=ar] h2{font-family:"Aref Ruqaa",serif}
+article[lang=ar] code{direction:ltr;unicode-bidi:isolate}

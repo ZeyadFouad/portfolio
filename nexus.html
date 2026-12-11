@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nexus RAG case study · Zeyad Fouad</title>
+<meta name="description" content="How Nexus RAG answers questions only from your documents: BM25 + dense search, fusion, cross-encoder re-ranking and a local Qwen2.5 model.">
+<link rel="canonical" href="https://zeyadfouad.vercel.app/nexus.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Nexus RAG case study · Zeyad Fouad">
+<meta property="og:description" content="A hybrid RAG system that answers only from your documents, and says so when it can't.">
+<meta property="og:url" content="https://zeyadfouad.vercel.app/nexus.html">
+<meta property="og:image" content="https://zeyadfouad.vercel.app/media/og-nexus.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("zf-theme")||"light"}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@700&family=Schibsted+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@500&family=Aref+Ruqaa:wght@700&family=Amiri:wght@400;700&display=swap">
+<link rel="stylesheet" href="/page.css">
+</head>
+<body>
+<header class="top"><div class="bar">
+<a class="brand" href="/">Zeyad</a>
+<a class="lk" href="/#work" data-ar="أعمالي">Work</a><a class="lk" href="/#writing" data-ar="كتابات">Writing</a><a class="lk" href="/#contact" data-ar="تواصل">Contact</a>
+<button class="ib" id="lang" type="button" aria-label="Switch language">عربي</button>
+<button class="ib" id="theme" type="button" aria-label="Switch colour mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+</div></header>
+
+<main class="wrap wide">
+<div class="wrap" style="padding:0">
+<p class="eyebrow" style="margin-top:48px" data-ar="/دراسة-حالة/نكسس">/case-study/nexus-rag</p>
+<h1>Nexus RAG</h1>
+<p class="lead" data-ar="نظام يجيب عن الأسئلة من مستنداتك فقط، ويقول بوضوح عندما لا يجد الإجابة.">A question-answering system that only answers from your documents, and says so when it can't.</p>
+<div class="badges"><span class="badge"><i></i><span data-ar="يعمل محليًا بالكامل">Runs fully locally</span></span><span class="badge" data-ar="5 مراحل">5 stages</span><span class="badge" data-ar="بدون API مدفوع">No paid API</span></div>
+<div class="btns"><a class="btn p" id="demo" href="https://github.com/ZeyadFouad/nexus-rag" target="_blank" rel="noopener" data-ar="الكود على GitHub ↗">Code on GitHub ↗</a><a class="btn" href="/writing/hybrid-search.html" data-ar="لماذا يبحث مرتين؟">Why it searches twice</a></div>
+
+<h2 data-ar="المشكلة">The problem</h2>
+<p data-ar="النماذج اللغوية تجيب بثقة حتى عندما لا تعرف. في سياسات الشركة أو الوثائق الداخلية، إجابة خاطئة بثقة أسوأ من عدم الإجابة. الحل المعتاد هو RAG: ابحث في مستنداتك أولًا، ثم اجعل النموذج يجيب من النص الذي وجدته.">Language models answer confidently even when they don't know. For company policies or internal docs, a confident wrong answer is worse than no answer. The usual fix is RAG: search your documents first, then make the model answer from what it found.</p>
+<p data-ar="لكن RAG جيد بقدر جودة البحث فقط. إذا جاء البحث بالمقطع الخطأ، سيجيب النموذج إجابة خاطئة بكل ثقة. لذلك ركّزت في Nexus على خطوة البحث.">But RAG is only as good as its search. If search brings back the wrong passage, the model gives a wrong answer with full confidence. So in Nexus I focused on the search step.</p>
+
+<h2 data-ar="كيف يعمل">How it works</h2>
+<p data-ar="كل سؤال يمر بخمس مراحل:">Every question goes through five stages:</p>
+</div>
+
+<div class="flow">
+<div class="st" style="--acc:#65a30d"><b data-ar="١. بحث بالكلمات">1. Keyword search</b><small>BM25 · rank_bm25</small></div><span class="ar">→</span>
+<div class="st" style="--acc:var(--lilac)"><b data-ar="٢. بحث بالمعنى">2. Meaning search</b><small>all-MiniLM-L6-v2 · cosine</small></div><span class="ar">→</span>
+<div class="st" style="--acc:var(--blue)"><b data-ar="٣. دمج النتائج">3. Fuse</b><small>min-max · 50/50 · top 3</small></div><span class="ar">→</span>
+<div class="st" style="--acc:var(--amber)"><b data-ar="٤. إعادة الترتيب">4. Re-rank</b><small>ms-marco-MiniLM-L-6-v2</small></div><span class="ar">→</span>
+<div class="st" style="--acc:var(--red)"><b data-ar="٥. الإجابة">5. Answer</b><small>Qwen2.5-0.5B-Instruct</small></div>
+</div>
+
+<div class="wrap" style="padding:0">
+<ol class="steps">
+<li data-ar="<b>البحث بالكلمات (BM25)</b> يعطي كل مقطع درجة حسب الكلمات المشتركة مع السؤال. ممتاز للمصطلحات الدقيقة مثل MFA أو IAM."><b>Keyword search (BM25)</b> scores every chunk by the words it shares with the question. Great for exact terms like MFA or IAM.</li>
+<li data-ar="<b>البحث بالمعنى</b> يحوّل السؤال والمقاطع إلى متجهات ويقارنها. يجد المقطع الصحيح حتى لو استخدم كلمات مختلفة."><b>Meaning search</b> turns the question and the chunks into vectors and compares them. It finds the right chunk even when it uses different words.</li>
+<li data-ar="<b>الدمج</b> يحوّل الدرجتين إلى مقياس من 0 إلى 1، ويأخذ متوسطهما بالتساوي، ويحتفظ بأفضل 3 مقاطع."><b>Fusion</b> scales both scores to 0–1, averages them equally and keeps the top 3 chunks.</li>
+<li data-ar="<b>إعادة الترتيب</b>: نموذج cross-encoder يقرأ السؤال مع كل مقطع معًا ويختار الأفضل. هو أبطأ لكنه أدق، لذلك لا يعمل إلا على المقاطع الثلاثة."><b>Re-ranking</b>: a cross-encoder reads the question and each chunk together and picks the best one. It's slower but more precise, so it only runs on those 3.</li>
+<li data-ar="<b>الإجابة</b>: يجيب Qwen2.5 من ذلك المقطع فقط. إذا لم تكن الإجابة فيه، يرد: «لا أجد ذلك في الوثائق الرسمية»."><b>Answer</b>: Qwen2.5 answers using only that chunk. If the answer isn't there, it replies <i>"I cannot find that in the official documentation."</i></li>
+</ol>
+
+<h2 data-ar="لماذا البحث مرتين؟">Why search twice?</h2>
+<p data-ar="كل طريقة بحث تخطئ بطريقة مختلفة. البحث بالكلمات يفوّت السؤال المكتوب بكلمات أخرى، والبحث بالمعنى قد يخلط بين مصطلحات متقاربة. عندما تتفق الطريقتان على مقطع، يكون غالبًا هو الصحيح، وعندما تختلفان، يحسم نموذج إعادة الترتيب.">Each search method fails in a different way. Keyword search misses a question written in other words, and meaning search can blur similar terms together. When both agree on a chunk, it's usually the right one, and when they disagree, the re-ranker decides.</p>
+<blockquote data-ar="مثال: سؤال «كيف أدخل إلى قاعدة البيانات؟» لا يحتوي كلمة «صلاحية»، لكن البحث بالمعنى يجد المقطع عن صلاحيات الوصول إلى قواعد البيانات.">Example: "how do I log into the database?" never says "access", but meaning search still finds the chunk about access to production databases.</blockquote>
+
+<h2 data-ar="ما تعلمته">What I learned</h2>
+<ul class="clean">
+<li data-ar="جودة البحث تحدد جودة الإجابة أكثر من حجم النموذج. نموذج صغير (0.5B) يكفي عندما يحصل على المقطع الصحيح.">Search quality decides answer quality more than model size. A small 0.5B model is enough when it gets the right chunk.</li>
+<li data-ar="الحماية من الإجابات المختلقة يجب أن تكون في التعليمات وفي الواجهة: المستخدم يستطيع فتح «Inspect Pipeline Mechanics» ورؤية المقطع الذي استُخدم.">Protection against made-up answers belongs in both the prompt and the UI: users can open <b>Inspect Pipeline Mechanics</b> and see exactly which chunk was used.</li>
+<li data-ar="تشغيل كل شيء محليًا يعني عدم وجود تكلفة لكل سؤال، وعدم خروج المستندات من الجهاز.">Running everything locally means no cost per question, and the documents never leave the machine.</li>
+</ul>
+
+<h2 data-ar="التقنيات">Stack</h2>
+<div class="tags"><span>Python</span><span>Streamlit</span><span>rank_bm25</span><span>sentence-transformers</span><span>Transformers</span><span>Qwen2.5-0.5B</span></div>
+
+<div class="foot"><a href="/#work" data-ar="→ العودة إلى الأعمال">← Back to all work</a><span>© 2026 <span data-ar="زياد فؤاد">Zeyad Fouad</span></span></div>
+</div>
+</main>
+<script src="/page.js"></script>
+</body>
+</html>

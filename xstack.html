@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>X-STACK NIDS case study · Zeyad Fouad</title>
+<meta name="description" content="X-STACK NIDS: an explainable stacking ensemble that keeps a network intrusion detector accurate as attacks change.">
+<link rel="canonical" href="https://zeyadfouad.vercel.app/xstack.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="X-STACK NIDS case study · Zeyad Fouad">
+<meta property="og:description" content="An intrusion detector that notices when attacks change, and explains every alert.">
+<meta property="og:url" content="https://zeyadfouad.vercel.app/xstack.html">
+<meta property="og:image" content="https://zeyadfouad.vercel.app/media/og-xstack.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("zf-theme")||"light"}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@700&family=Schibsted+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@500&family=Aref+Ruqaa:wght@700&family=Amiri:wght@400;700&display=swap">
+<link rel="stylesheet" href="/page.css">
+</head>
+<body>
+<header class="top"><div class="bar">
+<a class="brand" href="/">Zeyad</a>
+<a class="lk" href="/#work" data-ar="أعمالي">Work</a><a class="lk" href="/#writing" data-ar="كتابات">Writing</a><a class="lk" href="/#contact" data-ar="تواصل">Contact</a>
+<button class="ib" id="lang" type="button" aria-label="Switch language">عربي</button>
+<button class="ib" id="theme" type="button" aria-label="Switch colour mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+</div></header>
+
+<main class="wrap wide">
+<div class="wrap" style="padding:0">
+<p class="eyebrow" style="margin-top:48px" data-ar="/دراسة-حالة/إكس-ستاك">/case-study/xstack-nids</p>
+<h1>X-STACK NIDS</h1>
+<p class="lead" data-ar="نظام كشف تسلل في الشبكات يلاحظ عندما تتغير الهجمات، ويشرح سبب كل تنبيه.">A network intrusion detector that notices when attacks change, and explains every alert.</p>
+<div class="badges"><span class="badge"><i></i><span data-ar="بحث + كود">Research + code</span></span><span class="badge" data-ar="المرحلة 1 من 5 مكتملة">Phase 1 of 5 done</span><span class="badge" data-ar="المشرفة: د. ماريا سيلفي بوسبا داس">Supervisor: Dr. Maria Selvi Puspa Dass</span></div>
+<div class="btns"><a class="btn p" href="/media/X-STACK_NIDS_Research.pdf" target="_blank" rel="noopener" data-ar="اقرأ البحث ↗">Read the paper ↗</a><a class="btn" href="https://github.com/ZeyadFouad/xstack-nids" target="_blank" rel="noopener" data-ar="الكود على GitHub ↗">Code on GitHub ↗</a><a class="btn" href="/writing/concept-drift.html" data-ar="ما هو انحراف المفهوم؟">What is concept drift?</a></div>
+
+<h2 data-ar="المشكلة">The problem</h2>
+<p data-ar="أنظمة كشف التسلل التي تعمل بالذكاء الاصطناعي تُدرَّب مرة واحدة ثم تتقادم ببطء. المهاجمون يغيّرون أدواتهم، والاستخدام العادي للشبكة يتغير، فتنخفض الدقة دون أن يلاحظ أحد. هذا يسمى انحراف المفهوم.">AI intrusion detectors are trained once, then slowly go stale. Attackers change their tools, normal network use shifts, and accuracy drops without anyone noticing. This is called concept drift.</p>
+<p data-ar="والمشكلة الثانية أنها صناديق سوداء: تحظر اتصالًا دون أن تقول لماذا. النتيجة إما هجمات تمر دون اكتشاف، أو سيل من الإنذارات الكاذبة يُرهق فرق الأمن.">The second problem is that they're black boxes: they block a connection without saying why. The result is either missed attacks, or a flood of false alarms that wears out security teams.</p>
+
+<h2 data-ar="الفكرة">The idea</h2>
+<p data-ar="ثلاثة نماذج مختلفة تصوّت، ونموذج رابع يجمع آراءها، وSHAP يشرح كل قرار. ثم نراقب هذه الشروحات مع الوقت: إذا تغيّرت أسباب القرارات، فهذا إنذار مبكر بالانحراف قبل أن تنخفض الدقة.">Three different models vote, a fourth combines them, and SHAP explains every decision. Then we watch those explanations over time: if the reasons behind decisions start to shift, that's an early warning of drift, before accuracy falls.</p>
+</div>
+
+<div class="flow">
+<div class="st" style="--acc:var(--blue)"><b data-ar="١. الخصائص">1. Features</b><small>53 NetFlow features</small></div><span class="ar">→</span>
+<div class="st" style="--acc:var(--lilac)"><b data-ar="٢. ثلاثة نماذج">2. Base learners</b><small>XGBoost · LightGBM · CatBoost</small></div><span class="ar">→</span>
+<div class="st" style="--acc:var(--amber)"><b data-ar="٣. نموذج جامع">3. Meta-learner</b><small>stacking</small></div><span class="ar">→</span>
+<div class="st" style="--acc:#65a30d"><b data-ar="٤. الشرح">4. Reason codes</b><small>SHAP per alert</small></div><span class="ar">→</span>
+<div class="st" style="--acc:var(--red)"><b data-ar="٥. مراقبة الانحراف">5. Drift monitor</b><small>PSI + SHAP shift → retrain</small></div>
+</div>
+
+<div class="wrap" style="padding:0">
+<h2 data-ar="المرحلة 1: إثبات أن الانحراف موجود">Phase 1: proving drift exists</h2>
+<p data-ar="قبل تدريب أي نموذج، أردت إثبات أن الانحراف حقيقي في البيانات. فبنيت تدفقًا زمنيًا من أربع مجموعات بيانات عامة بصيغة NetFlow v3، بالترتيب الذي جُمعت به، لتكون كل واحدة «شبكة جديدة»:">Before training anything, I wanted to prove drift is real in the data. So I built a time-ordered stream from four public NetFlow v3 datasets, in the order they were collected, so each one acts as a new network:</p>
+<p style="font:500 15px 'JetBrains Mono',monospace;direction:ltr;unicode-bidi:isolate">UNSW-NB15 → BoT-IoT → CSE-CIC-IDS2018 → ToN-IoT</p>
+<ul class="clean">
+<li data-ar="أبقيت الخصائص الـ53 المشتركة، وحذفت عناوين IP والمنافذ والتوقيت، حتى يتعلم النموذج سلوك الحركة لا «هذا العنوان مهاجم».">Kept the 53 shared features and dropped IPs, ports and timestamps, so models learn traffic behaviour instead of memorising "this IP is an attacker".</li>
+<li data-ar="وحّدت أسماء الهجمات في عائلات مشتركة: DoS وDDoS والاستطلاع وهجمات الويب والتخمين والبرمجيات الخبيثة والاستغلال.">Mapped every dataset's attack labels into shared families: DoS, DDoS, recon, web attacks, brute force, malware and exploits.</li>
+<li data-ar="احتفظت بأول 20% من الشبكة الأولى للتدريب الأولي، وقسّمت الباقي إلى نوافذ من 50,000 تدفق.">Held back the first 20% of the first network for warm-up training, and split the rest into windows of 50,000 flows.</li>
+<li data-ar="قست الانحراف في كل نافذة بمؤشر استقرار المجتمع (PSI). قيمة أعلى من 0.25 تعني تحولًا كبيرًا.">Measured drift in every window with the Population Stability Index (PSI). Above 0.25 means a major shift.</li>
+</ul>
+
+<h2 data-ar="خارطة الطريق">Roadmap</h2>
+<table class="tb">
+<thead><tr><th data-ar="المرحلة">Phase</th><th data-ar="ماذا تفعل">What it does</th><th data-ar="الحالة">Status</th></tr></thead>
+<tbody>
+<tr><td>1</td><td data-ar="تدفق زمني من أربع شبكات وإثبات الانحراف">Time-ordered stream across four networks + drift evidence</td><td class="ok" data-ar="مكتملة">Done</td></tr>
+<tr><td>2</td><td data-ar="تدريب XGBoost وLightGBM وCatBoost">Train XGBoost, LightGBM and CatBoost</td><td data-ar="التالية">Next</td></tr>
+<tr><td>3</td><td data-ar="نموذج جامع يدمج الثلاثة">Meta-learner that combines the three</td><td data-ar="مخطط لها">Planned</td></tr>
+<tr><td>4</td><td data-ar="شرح كل تنبيه بـSHAP ومراقبة تغيّره">SHAP reason codes + drift detection on SHAP values</td><td data-ar="مخطط لها">Planned</td></tr>
+<tr><td>5</td><td data-ar="إعادة المعايرة تلقائيًا عند اكتشاف الانحراف">Automatic recalibration when drift is detected</td><td data-ar="مخطط لها">Planned</td></tr>
+</tbody></table>
+
+<h2 data-ar="لماذا هذا التصميم">Why this design</h2>
+<ul class="clean">
+<li data-ar="<b>تقسيم زمني لا عشوائي</b>: التقسيم العشوائي يخلط كل الفترات في التدريب والاختبار فيُخفي الانحراف تقريبًا. التقسيم بالزمن يجبر النموذج على مواجهة حركة لم يرها."><b>Time-ordered, not random, splits</b>: a random split mixes every period into both training and testing, which almost hides drift. A time split forces the model to face traffic it has never seen.</li>
+<li data-ar="<b>ثلاثة نماذج مختلفة</b>: كل نموذج يلتقط أنماطًا مختلفة في بيانات غير متوازنة، والجمع بينها يقلل تحيّز كل واحد."><b>Three different models</b>: each captures different patterns in skewed data, and combining them reduces each one's bias.</li>
+<li data-ar="<b>شرح لكل تنبيه</b>: محلل الأمن يرى أي الخصائص رفعت درجة الخطر، فيستطيع التحقق من القرار أو رفضه بسرعة."><b>A reason for every alert</b>: an analyst sees which features pushed the threat score up, so they can verify or reject the decision quickly.</li>
+</ul>
+
+<h2 data-ar="التقنيات">Stack</h2>
+<div class="tags"><span>Python</span><span>Polars</span><span>XGBoost</span><span>LightGBM</span><span>CatBoost</span><span>SHAP</span><span>PSI</span></div>
+
+<div class="foot"><a href="/#work" data-ar="→ العودة إلى الأعمال">← Back to all work</a><span>© 2026 <span data-ar="زياد فؤاد">Zeyad Fouad</span></span></div>
+</div>
+</main>
+<script src="/page.js"></script>
+</body>
+</html>

@@ -6,7 +6,7 @@
 <title>How I made AI teammates that won't do your work for you · Zeyad Fouad</title>
 <meta name="description" content="The hardest part of Tamkeen wasn't getting the AI to answer. It was getting it to hold back.">
 <link rel="canonical" href="https://zeyadfouad.vercel.app/writing/ai-teammates.html">
-<meta property="og:title" content="How I made AI teammates that won't do your work for you"><meta property="og:description" content="The hardest part of Tamkeen wasn't getting the AI to answer. It was getting it to hold back."><meta property="og:image" content="https://zeyadfouad.vercel.app/og.png">
+<meta property="og:title" content="How I made AI teammates that won't do your work for you"><meta property="og:description" content="The hardest part of Tamkeen wasn't getting the AI to answer. It was getting it to hold back."><meta property="og:type" content="article"><meta property="og:url" content="https://zeyadfouad.vercel.app/writing/ai-teammates.html"><meta property="og:image" content="https://zeyadfouad.vercel.app/media/og-ai-teammates.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("zf-theme")||"light"}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,8 +20,7 @@
 <button class="ib" id="lang" type="button" aria-label="Switch language">عربي</button>
 <button class="ib" id="theme" type="button" aria-label="Switch colour mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
 </div></header>
-<main class="wrap"><p class="note-ar" dir="rtl" style="margin-top:40px">هذه المقالة متاحة بالإنجليزية فقط حاليًا.</p>
-<article dir="ltr" lang="en">
+<main class="wrap"><article dir="ltr" lang="en">
 <p class="eyebrow" style="margin-top:48px">/writing · Dec 2026 · 4 min read</p>
 <h1 style="font-size:clamp(36px,5.4vw,60px)">How I made AI teammates that won't do your work for you</h1>
 <p class="lead">The hardest part of Tamkeen wasn't getting the AI to answer. It was getting it to hold back.</p>
@@ -55,6 +54,40 @@
 </ul>
 <p>Tamkeen went on to win 1st place at the FIKRA Hackathon 2026. The moment it clicked for the judges was the live demo: a student fixing real code while an AI manager questioned every step. <a href="/tamkeen.html">Read the full case study →</a></p>
 
+</article>
+<article dir="rtl" lang="ar">
+<p class="eyebrow" style="margin-top:48px">/كتابات · ديسمبر 2026 · 4 دقائق قراءة</p>
+<h1 style="font-size:clamp(36px,5.4vw,60px)">كيف صنعت زملاء بالذكاء الاصطناعي لا يؤدّون عملك بدلًا منك</h1>
+<p class="lead">أصعب جزء في تمكين لم يكن أن يجيب الذكاء الاصطناعي، بل أن يمتنع عن الإجابة.</p>
+
+<p>تضع منصة تمكين الطالب في يوم عمل محاكى: وظيفة، وحالة عمل تشبه الواقع، ومدير وزملاء بالذكاء الاصطناعي. عندما بدأت البناء، ظننت أن الصعوبة ستكون في جعل الذكاء الاصطناعي ذكيًا بما يكفي. اتضح أن العكس هو الصحيح. النماذج اللغوية <i>تحب</i> المساعدة. اسألها أي شيء فتعطيك الإجابة كاملة، منسّقة، مع ملخص في النهاية.</p>
+<p>وهذا بالضبط ما لا يفعله المدير الحقيقي. لو أصلح مديرك كل خطأ تذكره له، لن تتعلم شيئًا، وستفقد المحاكاة معناها.</p>
+
+<h2>القاعدة الأولى: شخصية، لا مساعد</h2>
+<p>كل زميل في الحالة يحصل على هوية ثابتة قبل أن يكتب الطالب أي كلمة: اسم، ومسمى وظيفي، وطريقة كلام، وحدود واضحة لما يعرفه. محلل البيانات يعرف الأرقام لكنه لا يعرف لماذا العميل غاضب. والمدير يعرف موعد التسليم لكنه لا يعرف الحل التقني.</p>
+<p>هذا الجزء الأخير هو الأهم. عندما لا «تعرف» الشخصية الحل، يصبح أسهل بكثير على النموذج أن يتصرف كزميل لا كآلة إجابات.</p>
+
+<h2>القاعدة الثانية: وجّه، ولا تحل</h2>
+<p>كل شخصية تحمل قاعدة واحدة فوق كل شيء: اسأل، واعترض، ووجّه، لكن لا تعطِ الحل أبدًا. عمليًا تظهر الردود هكذا:</p>
+<blockquote>«قلت إن المجاميع غير صحيحة. أي الصفوف راجعت، ولماذا توقفت عندها؟»</blockquote>
+<p>بدلًا من «الصف 13 مكرر، احذفه». الطالب ما زال عليه أن يجد الصف 13 بنفسه. دور الذكاء الاصطناعي أن يجعله يفكر كما سيفكر في العمل.</p>
+
+<h2>القاعدة الثالثة: تكلّم بلغة الطالب</h2>
+<p>تمكين موجّه للطلاب العرب، وكثير منهم ينتقل بين العربية والإنجليزية في الجملة نفسها. لذلك يرد الزملاء باللغة التي يكتب بها الطالب، حتى لا يصارع الواجهة وهو يصارع المهمة.</p>
+
+<h2>القاعدة الرابعة: يوم العمل لا يتوقف</h2>
+<p>محاكاة تتجمد لأن الـAPI بطيء تكسر الإحساس بالواقع فورًا. لذلك يذهب الطلب أولًا إلى Groq لأنه سريع، وإذا فشل أو تأخر يُرسل الطلب نفسه إلى Gemini. الطالب لا يلاحظ التبديل أبدًا.</p>
+
+<h2>الضغط جزء من العمل</h2>
+<p>العمل الحقيقي ليس أسئلة وأجوبة هادئة. لذلك يضيف محرك المحاكاة المشترك بين الحالات الخمس والأربعين مستويات صعوبة، وتعقيدات في منتصف المهمة («العميل غيّر المتطلبات للتو»)، وأسئلة قصيرة بوقت محدد. والزملاء يتفاعلون مع هذه الأحداث، فيبدو اليوم حيًا.</p>
+
+<h2>نصيحتي لمن يبني شيئًا مشابهًا</h2>
+<ul class="clean">
+<li><b>اكتب الحدود قبل الشخصية.</b> ما يجب ألا تفعله الشخصية أهم من مدى ظرافتها.</li>
+<li><b>قيّد ما تعرفه كل شخصية.</b> عدم المعرفة أسهل طريقة لمنع النموذج من كشف الإجابات.</li>
+<li><b>خطط لتعطّل الـAPI.</b> نموذج احتياطي تأمين رخيص.</li>
+</ul>
+<p>فاز تمكين بالمركز الأول في هاكاثون فكرة 2026. اللحظة التي فهم فيها المحكّمون الفكرة كانت العرض المباشر: طالب يصلح كودًا حقيقيًا بينما يسأله مدير بالذكاء الاصطناعي عن كل خطوة. <a href="/tamkeen.html">اقرأ دراسة الحالة كاملة ←</a></p>
 </article>
 <div class="foot"><a href="/#writing" data-ar="→ كل المقالات">← All writing</a><span>© 2026 <span data-ar="زياد فؤاد">Zeyad Fouad</span></span></div>
 </main>
