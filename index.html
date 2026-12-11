@@ -275,9 +275,13 @@ main,header,footer{position:relative;z-index:1}
 
 .cf{margin-top:40px;max-width:720px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
 .cf label{display:grid;gap:6px;font:500 12px var(--mono);color:var(--mut)}.cf .full{grid-column:1/-1}
-.cf input,.cf textarea{width:100%;font:400 16px var(--sans);color:var(--ink);background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;resize:vertical}
+.cf input,.cf textarea{width:100%;font:400 16px var(--sans);color:var(--ink);background:var(--bg2);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;resize:vertical}
 .cf input:focus-visible,.cf textarea:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .cf-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.cf-st{font-size:14px;color:var(--mut)}
+[lang=ar] .cf label{font:700 17px/1.4 "Amiri",serif;color:var(--ink)}
+[lang=ar] .cf input,[lang=ar] .cf textarea{font-family:"Amiri",serif;font-size:18px}
+.cf input[type=email],.foot .mail{direction:ltr}[lang=ar] .foot .mail{text-align:right}
+.cf-st{font-family:inherit}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 @media (max-width:600px){.cf{grid-template-columns:minmax(0,1fr)}}
 </style>
