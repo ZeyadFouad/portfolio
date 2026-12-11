@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -11,7 +11,7 @@
 <link rel="canonical" href="https://zeyadfouad.vercel.app/">
 <meta name="author" content="Zeyad Fouad">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Zeyad Fouad","alternateName":"زياد فؤاد","url":"https://zeyadfouad.vercel.app/","image":"https://zeyadfouad.vercel.app/og.png","email":"mailto:zeyaadfouad@gmail.com","jobTitle":"AI engineering student","worksFor":{"@type":"Organization","name":"Raya Digital"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Asia Pacific University of Technology & Innovation"},"knowsLanguage":["en","ar"],"knowsAbout":["Artificial intelligence","Machine learning","Retrieval-augmented generation","Full-stack development","Network intrusion detection"],"award":"1st place, FIKRA 2026","sameAs":["https://github.com/ZeyadFouad","https://www.linkedin.com/in/zeyadfouad/"]}</script>
-<meta name="theme-color" content="#09090b">
+<meta name="theme-color" content="#f2f4fa">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://zeyadfouad.vercel.app/">
 <meta property="og:title" content="Zeyad Fouad, AI engineer in progress">
@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://zeyadfouad.vercel.app/og.png">
 <meta name="claude:search" content="A one-page portfolio for an AI engineering student, in a blueprint style with a giant pixel headline and a 3D point-cloud orb that follows the pointer. Agent cursors assemble the hero on load, and scroll scenes scatter project cards, grow a chip into an experience panel, slide a sentence with stickers, and stack notes. Light and dark modes. Also called a personal website or developer portfolio.">
-<script>try{var d=document.documentElement,t=d.dataset.themeSet||localStorage.getItem("zf-theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark");d.dataset.theme=t}catch(e){}</script>
+<script>try{var d=document.documentElement,t=d.dataset.themeSet||localStorage.getItem("zf-theme")||"light";d.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Schibsted+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
@@ -64,6 +64,7 @@ main,header,footer{position:relative;z-index:1}
 .pill .brand{font:700 18px var(--px);text-decoration:none;margin-right:8px}
 .pill .clock{font:500 12px var(--mono);color:var(--mut);padding:0 10px;border-left:1px solid var(--bd)}
 .pill nav{display:flex}.pill nav a{font-size:14px;color:var(--mut);text-decoration:none;padding:10px 12px;border-radius:999px}.pill nav a:hover{color:var(--ink)}
+.pill nav a.on{color:var(--ink);background:color-mix(in srgb,var(--ink) 9%,transparent)}
 .ib{display:grid;place-items:center;width:40px;height:40px;border-radius:999px;border:0;background:transparent;color:var(--ink);cursor:pointer}.ib:hover{background:var(--bd)}
 .pill .say{background:var(--ink);color:var(--bg);text-decoration:none;font:600 14px var(--sans);padding:10px 16px;border-radius:999px}
 @media (max-width:760px){.pill nav,.pill .clock{display:none}}
@@ -96,7 +97,7 @@ main,header,footer{position:relative;z-index:1}
 .cur{position:absolute;z-index:4;pointer-events:none;opacity:0;top:0;left:0}
 .cur span{position:absolute;left:16px;top:16px;font:500 11px var(--mono);color:#fff;padding:2px 7px;border-radius:999px;white-space:nowrap}
 .replay{position:absolute;right:0;bottom:-6px;font:500 12px var(--mono);color:var(--mut);background:none;border:0;cursor:pointer;padding:8px}
-@media (max-width:760px){.o1{top:14%;left:auto;right:4%}.o2,.o3{display:none}}
+@media (max-width:760px){.o1,.o2,.o3{display:none}}
 </style>
 <section class="hero" id="top">
 <div class="wrap" style="position:relative;width:100%">
@@ -237,8 +238,10 @@ main,header,footer{position:relative;z-index:1}
 
 <style>
 .about{position:relative}
+.about-hd{display:flex;align-items:center;gap:16px}.abar{flex:1;max-width:240px;height:3px;border-radius:3px;background:var(--line2);overflow:hidden}.abar i{display:block;height:100%;width:100%;background:var(--blue);transform-origin:left;transform:scaleX(0)}[dir=rtl] .abar i{transform-origin:right}
+@media (max-width:900px){.abar{display:none}}
 .about-in{min-height:100svh;display:grid;align-content:center;gap:40px;overflow:hidden}
-.track{display:flex;align-items:center;gap:.5em;white-space:nowrap;font-size:clamp(48px,8vw,120px);font-weight:600;letter-spacing:-.03em;will-change:transform;padding-left:6vw}
+.track{display:flex;align-items:center;gap:.5em;white-space:nowrap;font-size:clamp(44px,6.2vw,96px);font-weight:600;letter-spacing:-.03em;will-change:transform;padding-left:6vw}
 .track>*{flex:none}
 .stk{display:inline-flex;align-items:center;gap:.25em;font:600 .26em var(--sans);letter-spacing:0;padding:.55em .9em;border-radius:999px;border:1px solid var(--bd);background:var(--card);transform:rotate(var(--r));vertical-align:middle}
 .stk i{display:grid;place-items:center;width:1.9em;height:1.9em;border-radius:50%;font-style:normal;color:var(--acc-ink);font-family:var(--px)}
@@ -246,7 +249,7 @@ main,header,footer{position:relative;z-index:1}
 </style>
 <section class="about" id="about">
 <div class="about-in">
-<div class="wrap"><p class="mono" data-i="pAbout">/about</p></div>
+<div class="wrap about-hd"><p class="mono" data-i="pAbout">/about</p><div class="abar" aria-hidden="true"><i id="abar"></i></div></div>
 <div class="track" id="track">
 <span data-i="t1">I build AI products</span><span class="stk" style="--r:-6deg"><i style="background:var(--lime)">RAG</i><span data-i="t2">LLMs, RAG, agents</span></span>
 <span data-i="t3">end to end, from the model</span><span class="stk" style="--r:5deg"><i style="background:var(--blue);color:#fff">{ }</i><span data-i="t4">Full-stack intern at Raya</span></span>
@@ -329,6 +332,7 @@ main,header,footer{position:relative;z-index:1}
 .foot .row{margin-top:36px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .foot .mail{margin-top:18px;font:500 15px var(--mono);color:var(--mut)}
 .avail{display:inline-flex;align-items:center;gap:10px;color:var(--ink)}.avail i{width:9px;height:9px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.5);animation:avail 2s infinite}@keyframes avail{70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+.totop{color:var(--mut);text-decoration:none;font:500 13px var(--mono)}.totop:hover{color:var(--ink)}[lang=ar] .totop{font-family:"Amiri",serif;font-size:15px}
 .foot .end{margin-top:80px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid var(--bd);padding-top:20px;color:var(--mut);font-size:14px}
 
 .cf{margin-top:40px;max-width:720px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
@@ -358,7 +362,7 @@ main,header,footer{position:relative;z-index:1}
 <div class="full cf-row"><button class="btn p" type="submit" data-i="fSend">Send message</button><p class="cf-st" id="cfst" role="status" aria-live="polite"></p></div>
 </form>
 
-<div class="end"><span data-i="copy">© 2026 Zeyad Fouad</span><span class="avail"><i aria-hidden="true"></i><span data-i="open">Have an idea that needs AI? Let's talk.</span></span></div>
+<div class="end"><span data-i="copy">© 2026 Zeyad Fouad</span><a class="totop" href="#top" data-i="toTop">Back to top ↑</a><span class="avail"><i aria-hidden="true"></i><span data-i="open">Have an idea that needs AI? Let's talk.</span></span></div>
 </div></footer>
 
 <style>
@@ -373,7 +377,7 @@ main,header,footer{position:relative;z-index:1}
 <div class="bar"><span data-i="cvT">CV, December 2026</span><span style="display:flex;gap:8px"><a href="./media/Zeyad_Fouad_CV.pdf" download data-i="cvReq">Download PDF</a><button type="button" id="cvx" data-i="close">Close</button></span></div>
 <img src="media/cv.jpg" alt="Zeyad Fouad's one-page CV" loading="lazy">
 </div></div>
-<script src="./app.js?v=3357db4b" defer></script>
+<script src="./app.js?v=0032a547" defer></script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
