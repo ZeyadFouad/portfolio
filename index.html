@@ -111,7 +111,7 @@ main,header,footer{position:relative;z-index:1}
 <div class="obj o3" data-obj="2"><div class="tag"><i style="background:var(--blue);color:#fff">AI</i><span data-i="o3">Building X-STACK</span></div><div class="frame" data-f="xstack_nids.py"></div></div>
 <button class="replay" id="replay" type="button" hidden data-i="replayB">replay</button>
 </div>
-<div class="cur" data-c="0"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M1 1l6 15 2.2-6.3L16 7.3z" fill="#ff5a4a" stroke="#09090b"/></svg><span style="background:#5b7f00">agent.win</span></div>
+<div class="cur" data-c="0"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M1 1l6 15 2.2-6.3L16 7.3z" fill="#ff5a4a" stroke="#09090b"/></svg><span style="background:#d92d20;color:#fff">agent.win</span></div>
 <div class="cur" data-c="1"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M1 1l6 15 2.2-6.3L16 7.3z" fill="#b9a5ff" stroke="#09090b"/></svg><span style="background:#6b4ff0">agent.work</span></div>
 <div class="cur" data-c="2"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M1 1l6 15 2.2-6.3L16 7.3z" fill="#6d8dff" stroke="#09090b"/></svg><span style="background:#1e40af;color:#fff">agent.build</span></div>
 </section>
@@ -309,8 +309,9 @@ main,header,footer{position:relative;z-index:1}
 .pile{position:relative;height:560px}
 .note{position:absolute;left:50%;top:50%;width:300px;margin:-90px 0 0 -150px;padding:20px 22px;border-radius:6px;background:#fffbe8;color:#1a1a1a;box-shadow:0 24px 40px -22px rgba(0,0,0,.55);transform:rotate(var(--r)) translate(var(--x),var(--y))}
 .note b{display:block;font:700 22px/1.1 var(--px)}.note span{display:block;margin-top:6px;font-size:14px;color:#555}
+.note.photo{width:220px;margin:-140px 0 0 -110px;padding:10px 10px 12px;background:#fff!important;border-radius:4px}.note.photo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:2px}.note.photo span{text-align:center;font:600 14px var(--sans);color:#333;margin-top:9px}[lang=ar] .note.photo span{font:700 16px "Amiri",serif}
 .note:nth-child(2){background:#eef3ff}.note:nth-child(3){background:#fff0ee}.note:nth-child(4){background:#f4efff}.note:nth-child(5){background:#fff1ea}
-@media (max-width:900px){.notes-in{grid-template-columns:minmax(0,1fr)}.pile{height:auto;display:grid;gap:12px}.note{position:relative;left:auto;top:auto;margin:0;width:100%;transform:none}}
+@media (max-width:900px){.notes-in{grid-template-columns:minmax(0,1fr)}.pile{height:auto;display:grid;gap:12px}.note{position:relative;left:auto;top:auto;margin:0;width:100%;transform:none}.note.photo{margin:8px auto 0;width:220px;transform:rotate(3deg)}}
 </style>
 <section class="notes" id="creds">
 <div class="wrap notes-in">
@@ -321,6 +322,7 @@ main,header,footer{position:relative;z-index:1}
 <div class="note" style="--r:-3deg;--x:-30px;--y:0px"><b data-i="n2b">AWS AI Practitioner path</b><span data-i="n2s">Manara · plus AWS Cloud Practitioner Essentials</span></div>
 <div class="note" style="--r:4deg;--x:40px;--y:95px"><b data-i="n3b">VP of Sports</b><span data-i="n3s">APU Arabic Club</span></div>
 <div class="note" style="--r:-2deg;--x:-10px;--y:190px"><b data-i="n4b">1st place, FIKRA 2026</b><span data-i="n4s">17+ universities competing</span></div>
+<div class="note photo" style="--r:6deg;--x:315px;--y:-30px"><img src="media/zeyad.webp" alt="Zeyad Fouad" width="440" height="550" loading="lazy" decoding="async"><span data-i="nPh">Built by this guy</span></div>
 </div>
 </div>
 </section>
@@ -376,10 +378,10 @@ main,header,footer{position:relative;z-index:1}
 .cvm .bar a,.cvm .bar button{color:#fff;background:rgba(255,255,255,.12);border:0;border-radius:999px;padding:10px 14px;font:600 13px var(--sans);text-decoration:none;cursor:pointer}
 </style>
 <div class="cvm" id="cvm" role="dialog" aria-modal="true" aria-label="Zeyad Fouad CV"><div class="box" data-lenis-prevent>
-<div class="bar"><span data-i="cvT">CV, December 2026</span><span style="display:flex;gap:8px"><a href="./media/Zeyad_Fouad_CV.pdf" download data-i="cvReq">Download PDF</a><button type="button" id="cvx" data-i="close">Close</button></span></div>
-<img src="media/cv.jpg" alt="Zeyad Fouad's one-page CV" decoding="async" fetchpriority="low">
+<div class="bar"><span data-i="cvT">CV, December 2026</span><span style="display:flex;gap:8px"><a href="./media/Zeyad_Fouad_CV.pdf?v=12112320" download data-i="cvReq">Download PDF</a><button type="button" id="cvx" data-i="close">Close</button></span></div>
+<img src="media/cv.jpg?v=12112320" alt="Zeyad Fouad's one-page CV" decoding="async" fetchpriority="low">
 </div></div>
-<script src="./app.js?v=0032a547" defer></script>
+<script src="./app.js?v=8cd802be" defer></script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
