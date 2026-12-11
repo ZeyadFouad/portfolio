@@ -1,0 +1,55 @@
+/* shared look for the inner pages (case study, writing) */
+:root{--bg:#09090b;--bg2:#111114;--ink:#f4f4f5;--mut:#a1a1aa;--line:rgba(110,150,255,.10);--line2:rgba(110,150,255,.22);--card:#141418;--bd:rgba(255,255,255,.10);--blue:#6d8dff;--red:#ff5a4a;--lilac:#b9a5ff;--amber:#f59e0b}
+[data-theme=light]{--bg:#f2f4fa;--bg2:#e8ecf6;--ink:#0d1222;--mut:#4a5265;--line:rgba(37,99,235,.10);--line2:rgba(37,99,235,.24);--card:#ffffff;--bd:rgba(13,18,34,.10);--blue:#2457e6;--red:#d92d20;--lilac:#6b4ff0;--amber:#b45309}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.7 "Schibsted Grotesk",system-ui,sans-serif;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px;background-attachment:fixed;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+a{color:var(--blue)}
+.top{position:sticky;top:0;z-index:20;display:flex;justify-content:center;padding:14px}
+.bar{display:flex;align-items:center;gap:6px;padding:6px 6px 6px 18px;border-radius:999px;border:1px solid var(--bd);background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px)}
+.bar .brand{font:700 18px "Pixelify Sans",monospace;color:var(--ink);text-decoration:none;margin-inline-end:10px}
+.bar a.lk{font-size:14px;color:var(--mut);text-decoration:none;padding:8px 12px;border-radius:999px}.bar a.lk:hover{color:var(--ink)}
+.ib{display:grid;place-items:center;height:38px;min-width:38px;padding:0 10px;border-radius:999px;border:1px solid var(--bd);background:transparent;color:var(--ink);cursor:pointer;font:700 15px "Aref Ruqaa",serif}
+.wrap{max-width:820px;margin:0 auto;padding:0 24px}
+.wide{max-width:1120px}
+.eyebrow{font:500 13px "JetBrains Mono",monospace;color:var(--mut)}
+h1{font:700 clamp(44px,7vw,84px)/.95 "Pixelify Sans",monospace;margin:14px 0 18px;letter-spacing:-.01em}
+h2{font:700 clamp(26px,3.4vw,36px)/1.1 "Pixelify Sans",monospace;margin:64px 0 14px}
+h3{font-size:20px;margin:28px 0 6px}
+.lead{font-size:21px;color:var(--mut);max-width:60ch}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
+.badge{display:inline-flex;align-items:center;gap:8px;font:500 13px "JetBrains Mono",monospace;padding:7px 12px;border-radius:999px;border:1px solid var(--bd);background:var(--card)}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--red)}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;border:1px solid var(--bd);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;background:var(--card)}
+.btn.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.media{margin:36px 0;border-radius:20px;overflow:hidden;border:1px solid var(--bd);background:#0d0f2a}
+.media video,.media img{display:block;width:100%;height:auto}
+figure{margin:28px 0}figcaption{font-size:14px;color:var(--mut);margin-top:8px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.grid figure{margin:0}.grid img{border-radius:14px;border:1px solid var(--bd);display:block;width:100%;height:auto}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}
+.card{position:relative;overflow:hidden;padding:20px;border-radius:18px;border:1px solid var(--bd);background:var(--card)}
+.card::before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--acc,var(--blue))}
+.card b{display:block;font:700 30px/1 "Pixelify Sans",monospace;margin-bottom:8px}
+.card span{font-size:15px;color:var(--mut);line-height:1.5;display:block}
+ul.clean{padding-inline-start:20px}ul.clean li{margin:6px 0}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps li{counter-increment:s;position:relative;padding-inline-start:48px;margin:16px 0}
+.steps li::before{content:counter(s);position:absolute;inset-inline-start:0;top:2px;width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font:700 15px "JetBrains Mono",monospace;background:color-mix(in srgb,var(--blue) 16%,transparent);color:var(--blue)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.tags span{font:500 13px "JetBrains Mono",monospace;padding:6px 11px;border-radius:10px;border:1px solid var(--bd);background:var(--card)}
+blockquote{margin:24px 0;padding:16px 20px;border-inline-start:3px solid var(--blue);background:var(--card);border-radius:0 12px 12px 0;color:var(--ink)}
+code{font:500 .88em "JetBrains Mono",monospace;background:var(--bg2);padding:2px 6px;border-radius:6px}
+pre{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;overflow:auto;font:500 14px/1.6 "JetBrains Mono",monospace}
+.foot{margin:90px 0 40px;padding-top:24px;border-top:1px solid var(--bd);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:15px;color:var(--mut)}
+.note-ar{display:none;margin:18px 0;padding:12px 16px;border-radius:12px;background:var(--card);border:1px dashed var(--line2);font-size:16px}
+[lang=ar] .note-ar{display:block}
+[lang=ar] body{font-family:"Amiri",serif;font-size:20px;line-height:1.85}
+[lang=ar] h1,[lang=ar] h2,[lang=ar] .btn,[lang=ar] .bar a.lk{font-family:"Aref Ruqaa",serif}
+[lang=ar] .tags span,[lang=ar] .badge{unicode-bidi:isolate}
+@media (max-width:760px){.grid,.cards{grid-template-columns:minmax(0,1fr)}.bar a.lk{display:none}body{font-size:17px}.lead{font-size:19px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* English-only articles stay left-to-right in Arabic mode */
+article[lang=en]{font:400 18px/1.7 "Schibsted Grotesk",system-ui,sans-serif;text-align:left}
+article[lang=en] h1,article[lang=en] h2{font-family:"Pixelify Sans",monospace}

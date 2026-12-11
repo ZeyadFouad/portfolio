@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How I made AI teammates that won't do your work for you · Zeyad Fouad</title>
+<meta name="description" content="The hardest part of Tamkeen wasn't getting the AI to answer. It was getting it to hold back.">
+<link rel="canonical" href="https://zeyadfouad.vercel.app/writing/ai-teammates.html">
+<meta property="og:title" content="How I made AI teammates that won't do your work for you"><meta property="og:description" content="The hardest part of Tamkeen wasn't getting the AI to answer. It was getting it to hold back."><meta property="og:image" content="https://zeyadfouad.vercel.app/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("zf-theme")||"light"}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@700&family=Schibsted+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@500&family=Aref+Ruqaa:wght@700&family=Amiri:wght@400;700&display=swap">
+<link rel="stylesheet" href="/page.css">
+</head>
+<body>
+<header class="top"><div class="bar">
+<a class="brand" href="/">Zeyad</a>
+<a class="lk" href="/#work" data-ar="أعمالي">Work</a><a class="lk" href="/#writing" data-ar="كتابات">Writing</a><a class="lk" href="/#contact" data-ar="تواصل">Contact</a>
+<button class="ib" id="lang" type="button" aria-label="Switch language">عربي</button>
+<button class="ib" id="theme" type="button" aria-label="Switch colour mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+</div></header>
+<main class="wrap"><p class="note-ar" dir="rtl" style="margin-top:40px">هذه المقالة متاحة بالإنجليزية فقط حاليًا.</p>
+<article dir="ltr" lang="en">
+<p class="eyebrow" style="margin-top:48px">/writing · Dec 2026 · 4 min read</p>
+<h1 style="font-size:clamp(36px,5.4vw,60px)">How I made AI teammates that won't do your work for you</h1>
+<p class="lead">The hardest part of Tamkeen wasn't getting the AI to answer. It was getting it to hold back.</p>
+
+<p>Tamkeen drops students into a simulated workday: a job, a real-feeling case, and an AI manager and teammates. When I started building it, I assumed the hard part would be making the AI smart enough. It turned out to be the opposite. Language models <i>love</i> to help. Ask one anything and it hands you the answer, nicely formatted, with a summary at the end.</p>
+<p>That's exactly what a real manager doesn't do. If your manager fixed every bug you mentioned, you'd never learn anything, and the simulation would be pointless.</p>
+
+<h2>Rule one: a persona, not an assistant</h2>
+<p>Every colleague in a case gets a fixed identity before the student types a word: a name, a job title, a way of speaking, and a clear boundary around what they know. The data analyst knows the numbers but not why the client is angry. The manager knows the deadline but not the technical fix.</p>
+<p>That last part matters most. When a character doesn't "know" the solution, it's much easier for the model to behave like a colleague instead of an answer machine.</p>
+
+<h2>Rule two: guide, never solve</h2>
+<p>Each persona carries one rule above everything else: ask, challenge and point in a direction, but never hand over the solution. In practice that turns into replies like:</p>
+<blockquote>"You said the totals are off. Which rows did you check, and what made you stop there?"</blockquote>
+<p>instead of "Row 13 is duplicated, delete it." The student still has to find row 13. The AI's job is to make them think the way they'd think at work.</p>
+
+<h2>Rule three: speak the student's language</h2>
+<p>Tamkeen is for Arabic-speaking students, many of whom switch between Arabic and English mid-sentence. The colleagues reply in whatever language the student writes in, so nobody has to fight the interface while they're fighting the task.</p>
+
+<h2>Rule four: the workday never stops</h2>
+<p>A simulation that freezes because an API is slow breaks the illusion instantly. Requests go to Groq first because it's fast; if it fails or takes too long, the same request is sent to Gemini. The student never sees the switch.</p>
+
+<h2>Pressure is part of the job</h2>
+<p>Real work isn't a calm Q&amp;A. So the shared simulation engine behind all 45 cases adds difficulty levels, complications halfway through ("the client just changed the requirement") and short timed questions. The AI colleagues react to those events, which makes the day feel alive.</p>
+
+<h2>What I'd tell someone building something similar</h2>
+<ul class="clean">
+<li><b>Write the boundary before the personality.</b> What the character must never do is more important than how witty it is.</li>
+<li><b>Limit what each character knows.</b> Ignorance is the easiest way to stop a model from giving answers away.</li>
+<li><b>Plan for the API being down.</b> A fallback model is cheap insurance.</li>
+</ul>
+<p>Tamkeen went on to win 1st place at the FIKRA Hackathon 2026. The moment it clicked for the judges was the live demo: a student fixing real code while an AI manager questioned every step. <a href="/tamkeen.html">Read the full case study →</a></p>
+
+</article>
+<div class="foot"><a href="/#writing" data-ar="→ كل المقالات">← All writing</a><span>© 2026 <span data-ar="زياد فؤاد">Zeyad Fouad</span></span></div>
+</main>
+<script src="/page.js"></script>
+</body>
+</html>

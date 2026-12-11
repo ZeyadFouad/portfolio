@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Concept drift, explained simply · Zeyad Fouad</title>
+<meta name="description" content="Why a model that was 99% accurate last year can quietly fail today, and what to do about it.">
+<link rel="canonical" href="https://zeyadfouad.vercel.app/writing/concept-drift.html">
+<meta property="og:title" content="Concept drift, explained simply"><meta property="og:description" content="Why a model that was 99% accurate last year can quietly fail today, and what to do about it."><meta property="og:image" content="https://zeyadfouad.vercel.app/og.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("zf-theme")||"light"}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@700&family=Schibsted+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@500&family=Aref+Ruqaa:wght@700&family=Amiri:wght@400;700&display=swap">
+<link rel="stylesheet" href="/page.css">
+</head>
+<body>
+<header class="top"><div class="bar">
+<a class="brand" href="/">Zeyad</a>
+<a class="lk" href="/#work" data-ar="أعمالي">Work</a><a class="lk" href="/#writing" data-ar="كتابات">Writing</a><a class="lk" href="/#contact" data-ar="تواصل">Contact</a>
+<button class="ib" id="lang" type="button" aria-label="Switch language">عربي</button>
+<button class="ib" id="theme" type="button" aria-label="Switch colour mode"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button>
+</div></header>
+<main class="wrap"><p class="note-ar" dir="rtl" style="margin-top:40px">هذه المقالة متاحة بالإنجليزية فقط حاليًا.</p>
+<article dir="ltr" lang="en">
+<p class="eyebrow" style="margin-top:48px">/writing · Dec 2026 · 4 min read</p>
+<h1 style="font-size:clamp(36px,5.4vw,60px)">Concept drift, explained simply</h1>
+<p class="lead">Why a model that was 99% accurate last year can quietly fail today, and what to do about it.</p>
+
+<p>Imagine training a spam filter in 2020. It learns that emails full of "WINNER!!!" and strange links are spam. It works brilliantly. Then spammers change tactics: polite tone, real-looking links, no exclamation marks. Your filter hasn't changed at all, but suddenly it's letting spam through.</p>
+<p>Nothing broke. The world moved. That's <b>concept drift</b>: the relationship between what a model sees and what it should predict changes over time.</p>
+
+<h2>Why it's worse in security</h2>
+<p>In most fields, drift is slow. In network security it's deliberate: attackers <i>want</i> to look different from what your model learned. A network intrusion detector trained once on last year's traffic starts missing new attacks or, just as bad, flagging normal traffic as attacks. Too many false alarms and the security team stops trusting the system altogether.</p>
+
+<h2>Two ways to deal with it</h2>
+<ul class="clean">
+<li><b>Passive:</b> retrain on a schedule, say every month, whether anything changed or not. Simple, but wasteful, and it can still be too late.</li>
+<li><b>Active:</b> watch the incoming data and retrain only when something statistically meaningful changes. More efficient, but you need a good detector.</li>
+</ul>
+
+<h2>Measuring drift</h2>
+<p>One common way to measure it is the <b>Population Stability Index (PSI)</b>. You split a feature into buckets, compare how often values fall into each bucket now versus during training, and sum up the differences. A rough rule of thumb:</p>
+<ul class="clean"><li>PSI below 0.1: little change</li><li>0.1 to 0.25: worth watching</li><li>above 0.25: a major shift</li></ul>
+<p>In the first phase of my X-STACK project, I stitched four public network datasets together in time order, so each one acts like a new "era" of traffic, and measured PSI in windows of 50,000 connections. The point was simple: prove the drift is there before trying to fix it.</p>
+
+<h2>The idea behind X-STACK</h2>
+<p>Most drift detectors only tell you <i>that</i> something changed. X-STACK watches the model's own explanations, using SHAP, which scores how much each feature pushed a decision. If the reasons behind the model's decisions start shifting, that's an early warning to retrain, and it gives analysts a human-readable reason for every alert at the same time.</p>
+<p>It's work in progress, and the full proposal is public: <a href="/media/X-STACK_NIDS_Research.pdf">read the paper</a> or <a href="https://github.com/ZeyadFouad/xstack-nids">follow the code</a>.</p>
+
+<h2>The one-line version</h2>
+<blockquote>A model is a snapshot of the past. Concept drift is the gap between that snapshot and today, and the job is to notice the gap before your users do.</blockquote>
+
+</article>
+<div class="foot"><a href="/#writing" data-ar="→ كل المقالات">← All writing</a><span>© 2026 <span data-ar="زياد فؤاد">Zeyad Fouad</span></span></div>
+</main>
+<script src="/page.js"></script>
+</body>
+</html>
