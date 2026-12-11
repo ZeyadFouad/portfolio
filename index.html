@@ -125,7 +125,7 @@ main,header,footer{position:relative;z-index:1}
 </style>
 <section class="work" id="work">
 <div class="wrap work-in">
-<div><p class="mono">/work — 3 files</p><h2 class="h2" style="margin-top:12px" data-i="workH">Selected work</h2></div>
+<div><p class="mono">/work — 9 files</p><h2 class="h2" style="margin-top:12px" data-i="workH">Selected work</h2></div>
 <div class="deck">
 <a class="pc" href="https://tamkeen-topaz.vercel.app/" data-pc="0">
 <div class="top"><span class="mono">tamkeen/</span><span class="mono" style="color:var(--lime)" data-i="first">1st place</span></div>
@@ -162,6 +162,31 @@ main,header,footer{position:relative;z-index:1}
 <figure class="shot"><img src="media/report-en-dark.webp" data-lsrc alt="Tamkeen end-of-day report with a score and skill bars" loading="lazy"><figcaption data-i="g4">An AI review of your day, skill by skill.</figcaption></figure>
 </div>
 </section>
+
+<style>
+.more{padding:10vh 0}
+.mgrid{margin-top:32px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.mc{display:flex;flex-direction:column;gap:10px;padding:22px;border-radius:18px;border:1px solid var(--bd);background:var(--card);transition:transform .25s,border-color .25s}
+.mc:hover{transform:translateY(-4px);border-color:var(--line2)}
+.mc .top{display:flex;justify-content:space-between;gap:10px}
+.mc h3{font:700 26px/1.05 var(--px)}.mc p{color:var(--mut);font-size:15px;line-height:1.5}
+.mc .tags{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px}.mc .tags span{font:500 11px var(--mono);padding:4px 8px;border-radius:999px;border:1px solid var(--bd);color:var(--mut)}
+.mc.soon{border-style:dashed}
+[lang=ar] .mc h3{font-family:"Aref Ruqaa",serif}
+@media (max-width:900px){.mgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="more" id="more">
+<div class="wrap"><p class="mono">/projects</p><h2 class="h2" style="margin-top:12px;font-size:clamp(36px,5vw,64px)" data-i="moreH">More projects</h2>
+<div class="mgrid">
+<article class="mc"><div class="top"><span class="mono">webcode-school/</span><span class="mono" style="color:var(--lilac)" data-i="mWebT">Full-stack</span></div><h3>WebCode School</h3><p data-i="mWebP">A coding school for teens: lessons, a live code playground, quizzes, forums, a skill tree and an admin analytics dashboard. I led the front end and UI.</p><div class="tags"><span>ASP.NET Core</span><span>SQL Server</span><span>Chart.js</span></div></article>
+<article class="mc"><div class="top"><span class="mono">snapjaw/</span><span class="mono" style="color:var(--lime)" data-i="mGameT">Game</span></div><h3>Snapjaw</h3><p data-i="mGameP">A platformer where a Venus flytrap defends its swamp. Four scenes, an energy system and a two-phase boss fight. I built the forest scene and its effects.</p><div class="tags"><span>Python</span><span>Pygame</span></div></article>
+<article class="mc"><div class="top"><span class="mono">food-kiosk/</span><span class="mono" style="color:var(--blue)" data-i="mKioskT">Systems</span></div><h3 data-i="mKioskH">Food Court Kiosk</h3><p data-i="mKioskP">A self-order kiosk for a campus food court, with every data structure written from scratch. I built stall assignment as a circular queue.</p><div class="tags"><span>C++</span><span data-i="mNoStl">No STL</span></div></article>
+<article class="mc soon"><div class="top"><span class="mono">code-reviewer/</span><span class="mono" style="color:var(--lime)" data-i="mBuild">Building</span></div><h3 data-i="mRevH">Code Reviewer</h3><p data-i="mRevP">A team of AI agents that review pull requests: one for bugs, one for security, one for style.</p><div class="tags"><span>LLM agents</span><span>GitHub</span></div></article>
+<article class="mc soon"><div class="top"><span class="mono">reasoning-rl/</span><span class="mono" style="color:var(--lime)" data-i="mBuild2">Building</span></div><h3 data-i="mRlH">Reasoning model</h3><p data-i="mRlP">Teaching a small language model to reason step by step with reinforcement learning.</p><div class="tags"><span>GRPO</span><span>PyTorch</span></div></article>
+<article class="mc soon"><div class="top"><span class="mono">ai-tutor/</span><span class="mono" style="color:var(--lime)" data-i="mBuild3">Building</span></div><h3 data-i="mTutH">AI Tutor</h3><p data-i="mTutP">A tutor that learns how each student learns and adapts the next lesson to them.</p><div class="tags"><span>LLM</span><span>RAG</span></div></article>
+</div></div>
+</section>
+
 
 <style>
 .now{position:relative}
