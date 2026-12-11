@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Page not found · Zeyad Fouad</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script>try{var d=document.documentElement;d.dataset.theme=localStorage.getItem("zf-theme")||"light";if(localStorage.getItem("zf-lang")==="ar"){d.lang="ar";d.dir="rtl"}}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@700&family=Schibsted+Grotesk:wght@400;600&family=JetBrains+Mono:wght@500&family=Aref+Ruqaa:wght@700&family=Amiri:wght@400;700&display=swap">
+<style>
+:root{--bg:#09090b;--ink:#f4f4f5;--mut:#a1a1aa;--line:rgba(110,150,255,.10);--bd:rgba(255,255,255,.12);--blue:#6d8dff;--red:#ff5a4a}
+[data-theme=light]{--bg:#f2f4fa;--ink:#0d1222;--mut:#4a5265;--line:rgba(37,99,235,.10);--bd:rgba(13,18,34,.12);--blue:#2457e6;--red:#d92d20}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:"Schibsted Grotesk",system-ui,sans-serif;display:grid;place-items:center;overflow:hidden;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:48px 48px}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+main{position:relative;text-align:center;padding:24px;max-width:640px}
+.code{font:700 clamp(110px,26vw,260px)/.85 "Pixelify Sans",monospace;letter-spacing:-.02em}
+.code span{color:var(--blue)}
+.tag{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font:500 13px "JetBrains Mono",monospace;color:var(--mut)}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--red)}
+h1{margin-top:18px;font:600 clamp(22px,3.2vw,30px)/1.25 "Schibsted Grotesk",sans-serif}
+p{margin-top:10px;color:var(--mut);font-size:17px;line-height:1.55}
+.acts{margin-top:28px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;padding:13px 20px;border-radius:999px;border:1px solid var(--bd);color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;background:var(--bg);transition:transform .2s}
+.btn.p{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn:hover{transform:translateY(-2px)}
+[lang=ar] h1,[lang=ar] .btn{font-family:"Aref Ruqaa",serif}
+[lang=ar] p{font-family:"Amiri",serif;font-size:19px}
+@media (prefers-reduced-motion: reduce){.btn{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="c" aria-hidden="true"></canvas>
+<main>
+<div class="code" aria-hidden="true">4<span>0</span>4</div>
+<div class="tag"><i></i><span data-en="error: route not found" data-ar="error: route not found">error: route not found</span></div>
+<h1 data-en="This page drifted off." data-ar="هذه الصفحة ضلّت طريقها.">This page drifted off.</h1>
+<p data-en="Like a model that was never retrained, this link points somewhere that no longer exists." data-ar="مثل نموذج لم يُعَد تدريبه، هذا الرابط يشير إلى مكان لم يعد موجودًا.">Like a model that was never retrained, this link points somewhere that no longer exists.</p>
+<div class="acts"><a class="btn p" href="/" data-en="Back home" data-ar="العودة للرئيسية">Back home</a><a class="btn" href="/#work" data-en="See my work" data-ar="شاهد أعمالي">See my work</a></div>
+</main>
+<script>
+(function(){
+  if (document.documentElement.lang === "ar") document.querySelectorAll("[data-ar]").forEach(function(e){ e.textContent = e.dataset.ar; });
+  var cv = document.getElementById("c"), x = cv.getContext("2d"), dpr = Math.min(devicePixelRatio || 1, 2), W, H, pts = [];
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, mouse = { x: -9999, y: -9999 };
+  function size(){ W = innerWidth; H = innerHeight; cv.width = W * dpr; cv.height = H * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0); }
+  size(); addEventListener("resize", size);
+  for (var i = 0; i < 700; i++) {
+    var a = Math.random() * Math.PI * 2, r = Math.sqrt(Math.random());
+    pts.push({ a: a, r: r, ox: (Math.random() - .5) * 2, oy: (Math.random() - .5) * 2, s: 1.5 + Math.random() * 2.5, sp: .2 + Math.random() * .6 });
+  }
+  addEventListener("pointermove", function(e){ mouse.x = e.clientX; mouse.y = e.clientY; });
+  var col = getComputedStyle(document.documentElement).getPropertyValue("--blue").trim();
+  function frame(t){
+    t = t || 0; x.clearRect(0, 0, W, H); x.fillStyle = col;
+    var R = Math.min(W, H) * .42, cx = W / 2, cy = H / 2;
+    for (var i = 0; i < pts.length; i++) {
+      var p = pts[i], drift = reduce ? .5 : (.5 + .5 * Math.sin(t * .0004 * p.sp + p.a * 3));
+      // dots sit loosely on a broken ring and keep drifting away from it: the orb, lost
+      var px = cx + Math.cos(p.a + t * .00005 * p.sp) * R * (.55 + p.r * .45) + p.ox * 140 * drift;
+      var py = cy + Math.sin(p.a + t * .00005 * p.sp) * R * (.55 + p.r * .45) + p.oy * 140 * drift;
+      var dx = px - mouse.x, dy = py - mouse.y, d = Math.hypot(dx, dy);
+      if (d < 120) { px += dx / d * (120 - d) * .5; py += dy / d * (120 - d) * .5; }
+      x.globalAlpha = .12 + .28 * (1 - drift * .6);
+      x.fillRect(px, py, p.s, p.s);
+    }
+    if (!reduce) requestAnimationFrame(frame);
+  }
+  frame();
+})();
+</script>
+</body>
+</html>
