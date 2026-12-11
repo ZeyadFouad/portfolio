@@ -105,7 +105,7 @@ main,header,footer{position:relative;z-index:1}
 </div>
 <div class="obj o1" data-obj="0"><div class="tag"><i style="background:var(--lime)">1</i><span data-i="o1">1st place, FIKRA 2026</span></div><div class="frame" data-f="award.png"></div></div>
 <div class="obj o2" data-obj="1"><div class="tag"><i style="background:var(--lilac)">R</i><span data-i="o2">Shipping at Raya Digital</span></div><div class="frame" data-f="internship.tsx"></div></div>
-<div class="obj o3" data-obj="2"><div class="tag"><i style="background:var(--blue);color:#fff">AI</i><span data-i="o3">Building Nexus RAG</span></div><div class="frame" data-f="nexus_rag.py"></div></div>
+<div class="obj o3" data-obj="2"><div class="tag"><i style="background:var(--blue);color:#fff">AI</i><span data-i="o3">Building X-STACK</span></div><div class="frame" data-f="xstack_nids.py"></div></div>
 <button class="replay" id="replay" type="button" hidden>replay</button>
 </div>
 <div class="cur" data-c="0"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M1 1l6 15 2.2-6.3L16 7.3z" fill="#c6f432" stroke="#09090b"/></svg><span style="background:#5b7f00">agent.win</span></div>
@@ -117,6 +117,12 @@ main,header,footer{position:relative;z-index:1}
 .work{position:relative;padding:12vh 0}
 .work-in{position:relative;min-height:100svh;display:grid;align-content:center;gap:48px}
 .deck{position:relative;height:440px}
+.pc .vis.pipe{position:relative;display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:12px 18px;padding:12px 16px}
+.pipe span{position:relative;font:500 11px var(--mono);padding:5px 8px;border:1px solid var(--line2);border-radius:8px;background:var(--bg);color:var(--ink)}
+.pipe span:not(:last-of-type)::after{content:"→";position:absolute;right:-15px;top:50%;transform:translateY(-50%);color:var(--lilac);font-size:12px}
+.pipe span:nth-of-type(3)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-15px;transform:translateX(-50%)}
+.pipe i{position:absolute;left:12%;bottom:8px;width:6px;height:6px;border-radius:50%;background:var(--lilac);animation:pipeRun 2.8s linear infinite}
+@keyframes pipeRun{0%{left:10%;opacity:0}10%{opacity:1}90%{opacity:1}100%{left:88%;opacity:0}}
 .pc{position:absolute;left:50%;top:50%;width:min(340px,82vw);margin:-200px 0 0 calc(min(340px,82vw)/-2);height:400px;border-radius:22px;border:1px solid var(--bd);background:var(--card);backdrop-filter:blur(14px);padding:24px;display:flex;flex-direction:column;text-decoration:none;box-shadow:0 30px 60px -34px rgba(0,0,0,.6)}
 .pc .top{display:flex;justify-content:space-between;align-items:center}
 .pc h3{font:700 44px/.9 var(--px);margin-top:auto}
@@ -138,7 +144,7 @@ main,header,footer{position:relative;z-index:1}
 <h3 data-i="tkH">Tamkeen</h3><p data-i="tkP">AI job simulations for Arabic-speaking students. 15 jobs, 45 work cases.</p><span class="go" data-i="tkGo">Open the live site →</span></a>
 <a class="pc" href="https://github.com/ZeyadFouad/nexus-rag" data-pc="1">
 <div class="top"><span class="mono">nexus-rag/</span><span class="mono" style="color:var(--lilac)">NLP</span></div>
-<div class="vis"><svg viewBox="0 0 140 60" width="170" aria-hidden="true"><g fill="none" stroke="var(--lilac)" stroke-width="1.5"><circle cx="12" cy="30" r="8"/><circle cx="44" cy="14" r="6"/><circle cx="44" cy="46" r="6"/><circle cx="78" cy="30" r="8"/><circle cx="106" cy="30" r="6"/><rect x="118" y="22" width="18" height="16" rx="3"/><path d="M20 27l18-10M20 33l18 10M50 16l20 10M50 44l20-10M86 30h14M112 30h6"/></g></svg></div>
+<div class="vis pipe" aria-label="Pipeline: BM25 keyword search, dense search, fusion, cross-encoder re-ranking, Flan-T5 answer"><span>BM25</span><span>Dense</span><span>Fuse</span><span>Re-rank</span><span>Flan-T5</span><i aria-hidden="true"></i></div>
 <h3>Nexus RAG</h3><p data-i="nxP">Answers questions from documents. Keyword and meaning search, re-ranked.</p><span class="go" data-i="nxGo">Read the code →</span></a>
 <div class="pc" data-pc="2">
 <div class="top"><span class="mono">xstack-nids/</span><span class="mono" style="color:var(--blue)">Research</span></div>
@@ -150,6 +156,7 @@ main,header,footer{position:relative;z-index:1}
 
 <style>
 .gal{padding:10vh 0}
+.gal-h .role{margin-top:14px;max-width:64ch;color:var(--mut);font-size:16px;line-height:1.6}
 .gal-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
 .strip{margin-top:32px;display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 max(5vw,20px) 18px;scrollbar-width:thin}
 .shot{flex:0 0 min(760px,86vw);scroll-snap-align:center;margin:0}
@@ -158,7 +165,7 @@ main,header,footer{position:relative;z-index:1}
 .arrows{display:flex;gap:8px}.arrows button{width:48px;height:48px;border-radius:999px;border:1px solid var(--bd);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
 </style>
 <section class="gal" id="inside" aria-label="Inside Tamkeen">
-<div class="wrap gal-h"><div><p class="mono">/tamkeen/screens</p><h2 class="h2" style="margin-top:12px;font-size:clamp(36px,5vw,64px)" data-i="galH">Inside Tamkeen</h2></div>
+<div class="wrap gal-h"><div><p class="mono">/tamkeen/screens</p><h2 class="h2" style="margin-top:12px;font-size:clamp(36px,5vw,64px)" data-i="galH">Inside Tamkeen</h2><p class="role" data-i="tkRole">My role: software and content lead in a team of four. I built the platform (Next.js, TypeScript, Supabase), designed the AI manager and teammates that stay in character (Groq, with Gemini as backup), and wrote all 45 work cases in Arabic and English. We won 1st place at FIKRA 2026, against teams from 17+ Malaysian universities.</p></div>
 <div class="arrows"><button type="button" id="prev" aria-label="Previous screen">←</button><button type="button" id="next" aria-label="Next screen">→</button></div></div>
 <div class="strip" id="strip" tabindex="0">
 <figure class="shot"><img src="media/chat-en-dark.webp" data-lsrc alt="Tamkeen chat screen: a simulated team chat with colleagues" loading="lazy"><figcaption data-i="g1">Your team chats with you like a real first day.</figcaption></figure>
@@ -220,7 +227,7 @@ main,header,footer{position:relative;z-index:1}
 <div><b data-i="w1b">Stopped double bookings</b><span data-i="w1s">Two students could book the same teacher slot. I added a check to the payment step every booking passes through.</span></div>
 <div><b data-i="w2b">Made notifications work</b><span data-i="w2s">Paid bookings sent no in-app alerts and phone push was broken. Both now reach students and teachers.</span></div>
 <div><b data-i="w3b">Opened free courses</b><span data-i="w3s">Free courses couldn't be joined. I added free enrollment and a server-side price check so paid courses can't be skipped.</span></div>
-<div><b data-i="w4b">Audited the whole backend</b><span data-i="w4s">Checked 74 tables and 390 API routes against the app, and reported a private-data leak and codes in the logs. Both fixed.</span></div>
+<div><b data-i="w4b">Audited the whole backend</b><span data-i="w4s">Checked 74 tables and 390 API routes against the app, and found two security issues that are now fixed.</span></div>
 <div><b data-i="w5b">Fixed the Arabic layout</b><span data-i="w5s">The mobile menu opened from the wrong side in Arabic. It now works right-to-left.</span></div>
 </div></div></div>
 </div>
@@ -248,6 +255,24 @@ main,header,footer{position:relative;z-index:1}
 </div>
 </section>
 
+<style>
+.skills{padding:10vh 0}
+.sgrid{margin-top:28px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.sg{padding:20px;border-radius:18px;border:1px solid var(--bd);background:var(--card)}
+.sg h3{font:600 13px var(--mono);color:var(--mut);letter-spacing:.02em}
+.sg ul{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.sg li{font-size:14px;padding:5px 10px;border-radius:999px;border:1px solid var(--bd);background:var(--bg)}
+@media (max-width:1000px){.sgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:560px){.sgrid{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="skills" id="skills" aria-label="Skills">
+<div class="wrap"><p class="mono">/stack</p><h2 class="h2" style="margin-top:12px;font-size:clamp(36px,5vw,64px)" data-i="skH">What I work with</h2>
+<div class="sgrid">
+<div class="sg"><h3 data-i="sk1">AI &amp; ML</h3><ul><li>PyTorch</li><li>Hugging Face</li><li>scikit-learn</li><li>XGBoost</li><li>LightGBM</li><li>CatBoost</li><li>SHAP</li><li>RAG</li><li>LLM APIs</li></ul></div>
+<div class="sg"><h3 data-i="sk2">Web</h3><ul><li>TypeScript</li><li>Next.js</li><li>React</li><li>Supabase</li><li>ASP.NET Core</li><li>Three.js</li><li>GSAP</li></ul></div>
+<div class="sg"><h3 data-i="sk3">Cloud &amp; tools</h3><ul><li>Google Cloud Storage</li><li>AWS</li><li>Vercel</li><li>Linux</li><li>Git</li><li>Streamlit</li></ul></div>
+<div class="sg"><h3 data-i="sk4">Languages</h3><ul><li>Python</li><li>TypeScript</li><li>C++</li><li>C#</li><li>SQL</li><li data-i="sk5">Arabic + English</li></ul></div>
+</div></div>
+</section>
 <style>
 .notes{position:relative}
 .notes-in{min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
