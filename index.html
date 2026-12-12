@@ -24,6 +24,7 @@
 <script>try{var d=document.documentElement,t=d.dataset.themeSet||localStorage.getItem("zf-theme")||"light";d.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="media/zpix.woff2" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Schibsted+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Schibsted+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&display=swap"></noscript>
 <style>
@@ -59,7 +60,8 @@ main,header,footer{position:relative;z-index:1}
 .px,.h2,.pc h3,.panel h3,.note b,.now-line,.track,.chip,.mc h3,.sg h3,.post h3,.mnav nav a{letter-spacing:0;line-height:1.15}
 .btn,.pill nav a,.say,.stk,.wins b,.obj .tag{font-family:"Aref Ruqaa",serif}
 #type{font-family:"Aref Ruqaa",serif!important;font-weight:700;letter-spacing:0}
-html:not([lang=ar]) h1.big.px,html:not([lang=ar]) .pill .brand{font-family:"Pixelify Sans",monospace!important;line-height:.86;letter-spacing:-.01em}
+@font-face{font-family:"ZPix";src:url(media/zpix.woff2) format("woff2");font-weight:100 900;unicode-range:U+005A;font-display:block}
+html:not([lang=ar]) h1.big.px,html:not([lang=ar]) .pill .brand{font-family:"ZPix","Pixelify Sans",monospace!important;line-height:.86;letter-spacing:-.01em}
 .foot .big{font-family:"Aref Ruqaa",serif!important;line-height:1.05;letter-spacing:0}
 .note.photo span{font:700 18px "Aref Ruqaa",serif!important}
 .note.photo img.sig{width:72%;height:auto;aspect-ratio:auto;object-fit:contain;margin:4px auto 0;border-radius:0;transform:rotate(-3deg)}
