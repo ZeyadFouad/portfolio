@@ -65,6 +65,9 @@ document.querySelectorAll(".arc").forEach(function (arc) {
   render();
 });
 
+/* wait for the fonts this page really uses (or 3 s), then clear the skeleton */
+window.__fontsIn = !document.fonts ? Promise.resolve() : Promise.race([Promise.all(['700 40px "Aref Ruqaa"', '400 16px "Schibsted Grotesk"', '700 18px "ZPix"', '700 18px "Pixelify Sans"'].map(function (f) { return document.fonts.load(f).catch(function () {}); })), new Promise(function (r) { setTimeout(r, 3000); })]);
+
 /* line reveals for titles and section headings, image reveals for screenshots and photos */
 (function () {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -82,12 +85,24 @@ document.querySelectorAll(".arc").forEach(function (arc) {
     setTimeout(function () { if (document.documentElement.lang === lang) el.innerHTML = html; el.classList.remove("ln-on"); }, 1300 + delay + lines.length * 90);
   }
   var heads = [].slice.call(document.querySelectorAll("main h1, main .lead, main h2"));
-  heads.forEach(function (el) { if (el.offsetParent) el.style.visibility = "hidden"; });
+  // headings below the screen wait hidden; the ones already on screen keep their skeleton until fonts arrive
+  heads.forEach(function (el) { if (el.offsetParent && el.getBoundingClientRect().top > innerHeight) el.style.visibility = "hidden"; });
   var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); reveal(e.target, e.target.matches(".lead") ? 180 : 0); } }); }, { rootMargin: "0px 0px -10% 0px" });
-  (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () { heads.forEach(function (el) { io.observe(el); }); });
+  window.__fontsIn.then(function () {
+    var d = document.documentElement, had = d.classList.contains("sk");
+    heads.forEach(function (el) { if (el.getBoundingClientRect().top < innerHeight) reveal(el, el.matches(".lead") ? 180 : 0); else io.observe(el); });
+    d.classList.add("skdone"); d.classList.remove("sk"); if (had) d.classList.add("skin");
+  });
   // a language switch rewrites text: show anything still waiting so nothing stays hidden
   new MutationObserver(function () { heads.forEach(function (el) { if (!el.dataset.lnDone) { el.style.visibility = ""; el.dataset.lnDone = "1"; } }); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   var imgs = document.querySelectorAll("main figure.win, main .media, main article figure, main .shot");
   var io2 = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io2.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px" });
   [].forEach.call(imgs, function (w) { w.classList.add("rvi"); io2.observe(w); });
 })();
+
+/* make sure the skeleton always clears, with or without motion */
+window.__fontsIn.then(function () {
+  var d = document.documentElement; if (d.classList.contains("skdone")) return;
+  var had = d.classList.contains("sk"); d.classList.add("skdone"); d.classList.remove("sk");
+  if (had && !matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("skin");
+});
