@@ -105,3 +105,27 @@ input,textarea{cursor:text}
 .arc:focus-visible .arc-stage{outline:2px solid var(--blue);outline-offset:6px;border-radius:18px}
 @media (max-width:700px){.arc-card{width:62vw}.arc-stage{height:clamp(200px,52vw,300px)}.arc-labels button{font-size:12px}}
 @media (prefers-reduced-motion:reduce){.arc-card{transition:opacity .2s}}
+
+/* ---------- premium polish: page transitions, reveals, type ---------- */
+@view-transition{navigation:auto;types:page}
+@media (prefers-reduced-motion:no-preference){
+html:active-view-transition-type(page)::view-transition-old(root){animation:pgOut .5s cubic-bezier(.7,0,.2,1) both}
+html:active-view-transition-type(page)::view-transition-new(root){animation:pgIn .8s .12s cubic-bezier(.2,.8,.2,1) both}
+}
+@keyframes pgOut{to{opacity:0;transform:translateY(-28px) scale(.985);filter:blur(6px)}}
+@keyframes pgIn{from{opacity:0;transform:translateY(44px);filter:blur(4px)}}
+/* line reveals: each line rises from behind its own mask */
+.ln-m{display:block;overflow:hidden;padding-block:.08em;margin-block:-.08em}
+.ln-i{display:block;transform:translateY(112%);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.ln-on .ln-i{transform:none}
+/* image reveals: clip opens from the bottom edge while the picture settles */
+.rvi{clip-path:inset(0 0 100% 0 round 18px);transition:clip-path 1.15s cubic-bezier(.7,0,.2,1)}
+.rvi img,.rvi video{transform:scale(1.12);transition:transform 1.7s cubic-bezier(.2,.8,.2,1)}
+.rvi.in{clip-path:inset(0 0 0 0 round 18px)}
+.rvi.in img,.rvi.in video{transform:none}
+@media (prefers-reduced-motion:reduce){.rvi{clip-path:none}.rvi img,.rvi video{transform:none}.ln-i{transform:none;transition:none}}
+/* typography */
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-kerning:normal}
+h1,h2,h3{text-wrap:balance}
+p,li,figcaption{text-wrap:pretty}
+html:not([lang=ar]) h2,html:not([lang=ar]) .h2,html:not([lang=ar]) article h1{letter-spacing:-.012em}

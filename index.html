@@ -21,7 +21,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://zeyadfouad.vercel.app/og.png">
 <meta name="claude:search" content="A one-page portfolio for an AI engineering student, in a blueprint style with a giant pixel headline and a 3D point-cloud orb that follows the pointer. Agent cursors assemble the hero on load, and scroll scenes scatter project cards, grow a chip into an experience panel, slide a sentence with stickers, and stack notes. Light and dark modes. Also called a personal website or developer portfolio.">
-<script>try{var d=document.documentElement,t=d.dataset.themeSet||localStorage.getItem("zf-theme")||"light";d.dataset.theme=t}catch(e){}</script>
+<script>try{var d=document.documentElement,t=d.dataset.themeSet||localStorage.getItem("zf-theme")||"light";d.dataset.theme=t;if(!sessionStorage.getItem("zf-intro")&&!matchMedia("(prefers-reduced-motion: reduce)").matches)d.classList.add("ld")}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="font" type="font/woff2" href="media/zpix.woff2" crossorigin>
@@ -67,6 +67,7 @@ html:not([lang=ar]) h1.big.px,html:not([lang=ar]) .pill .brand{font-family:"ZPix
 .note.photo img.sig{width:72%;height:auto;aspect-ratio:auto;object-fit:contain;margin:4px auto 0;border-radius:0;transform:rotate(-3deg)}
 </style></head>
 <body>
+<div id="ld" aria-hidden="true"><div class="ld-top"><span class="ld-name">Zeyad Fouad</span><span>portfolio · 2026</span></div><div class="ld-num" id="ldn">000</div><i class="ld-bar" id="ldb"></i></div>
 <canvas id="gl" aria-hidden="true"></canvas>
 
 <style>
@@ -399,6 +400,39 @@ input,textarea{cursor:text}
 [lang=ar] .fanhint{font:700 14px "Amiri",serif}
 /* phones: a swipe row */
 @media (max-width:760px){.mgrid{display:flex!important;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;margin-inline:-20px;padding:4px 20px 14px;scrollbar-width:none}.mgrid::-webkit-scrollbar{display:none}.mgrid .mc{flex:0 0 82%;scroll-snap-align:center}}
+/* ---------- premium polish: page transitions, reveals, type ---------- */
+@view-transition{navigation:auto;types:page}
+@media (prefers-reduced-motion:no-preference){
+html:active-view-transition-type(page)::view-transition-old(root){animation:pgOut .5s cubic-bezier(.7,0,.2,1) both}
+html:active-view-transition-type(page)::view-transition-new(root){animation:pgIn .8s .12s cubic-bezier(.2,.8,.2,1) both}
+}
+@keyframes pgOut{to{opacity:0;transform:translateY(-28px) scale(.985);filter:blur(6px)}}
+@keyframes pgIn{from{opacity:0;transform:translateY(44px);filter:blur(4px)}}
+/* line reveals: each line rises from behind its own mask */
+.ln-m{display:block;overflow:hidden;padding-block:.08em;margin-block:-.08em}
+.ln-i{display:block;transform:translateY(112%);transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.ln-on .ln-i{transform:none}
+/* image reveals: clip opens from the bottom edge while the picture settles */
+.rvi{clip-path:inset(0 0 100% 0 round 18px);transition:clip-path 1.15s cubic-bezier(.7,0,.2,1)}
+.rvi img,.rvi video{transform:scale(1.12);transition:transform 1.7s cubic-bezier(.2,.8,.2,1)}
+.rvi.in{clip-path:inset(0 0 0 0 round 18px)}
+.rvi.in img,.rvi.in video{transform:none}
+@media (prefers-reduced-motion:reduce){.rvi{clip-path:none}.rvi img,.rvi video{transform:none}.ln-i{transform:none;transition:none}}
+/* typography */
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;font-kerning:normal}
+h1,h2,h3{text-wrap:balance}
+p,li,figcaption{text-wrap:pretty}
+html:not([lang=ar]) h2,html:not([lang=ar]) .h2,html:not([lang=ar]) article h1{letter-spacing:-.012em}
+
+/* first-visit loader */
+#ld{display:none}
+.ld #ld{display:flex;position:fixed;inset:0;z-index:200;background:var(--bg);color:var(--ink);flex-direction:column;justify-content:space-between;padding:clamp(22px,4vw,48px);animation:ldSafe 0s 5s forwards}
+#ld .ld-top{display:flex;justify-content:space-between;font:500 13px var(--mono);color:var(--mut)}
+#ld .ld-name{font:700 22px "ZPix","Pixelify Sans",monospace;color:var(--ink)}
+#ld .ld-num{align-self:flex-end;font:700 clamp(90px,19vw,260px)/.8 "ZPix","Pixelify Sans",monospace;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+#ld .ld-bar{position:absolute;left:0;bottom:0;height:3px;width:100%;background:var(--lime);transform-origin:left;transform:scaleX(var(--p,0))}
+#ld.out{transform:translateY(-100%);transition:transform 1s cubic-bezier(.76,0,.24,1)}
+@keyframes ldSafe{to{visibility:hidden}}
 /* comfortable tap targets (at least 24px tall) without changing the look */
 .pc a.go,.totop,.pill .brand{display:inline-flex;align-items:center;min-height:24px;padding-block:3px}
 @media (pointer:coarse){.pc a.go,.totop{min-height:40px}}[lang=ar] .totop{font-family:"Amiri",serif;font-size:15px}
@@ -448,7 +482,7 @@ input,textarea{cursor:text}
 <div class="bar"><span data-i="cvT">CV, December 2026</span><span style="display:flex;gap:8px"><a href="./media/Zeyad_Fouad_CV.pdf?v=12112320" download data-i="cvReq">Download PDF</a><button type="button" id="cvx" data-i="close">Close</button></span></div>
 <img src="media/cv.jpg?v=12112320" alt="Zeyad Fouad's one-page CV" decoding="async" fetchpriority="low">
 </div></div>
-<script src="./app.js?v=7e252e87" defer></script>
+<script src="./app.js?v=318468a6" defer></script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>

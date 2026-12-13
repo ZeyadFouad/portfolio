@@ -64,3 +64,30 @@ document.querySelectorAll(".arc").forEach(function (arc) {
   new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   render();
 });
+
+/* line reveals for titles and section headings, image reveals for screenshots and photos */
+(function () {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  function esc(w) { return w.replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); }
+  function reveal(el, delay) {
+    if (el.dataset.lnDone || !el.offsetParent) return; el.dataset.lnDone = "1";
+    var html = el.innerHTML, words = el.textContent.trim().split(/\s+/);
+    el.innerHTML = words.map(function (w) { return '<span class="ln-w">' + esc(w) + "</span>"; }).join(" ");
+    var lines = [], top = null;
+    [].forEach.call(el.querySelectorAll(".ln-w"), function (w) { var t = w.offsetTop; if (top === null || Math.abs(t - top) > 4) { lines.push([]); top = t; } lines[lines.length - 1].push(w.textContent); });
+    el.innerHTML = lines.map(function (l, i) { return '<span class="ln-m"><span class="ln-i" style="transition-delay:' + (delay + i * 90) + 'ms">' + l.join(" ") + "</span></span>"; }).join("");
+    el.style.visibility = "";
+    requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add("ln-on"); }); });
+    var lang = document.documentElement.lang;
+    setTimeout(function () { if (document.documentElement.lang === lang) el.innerHTML = html; el.classList.remove("ln-on"); }, 1300 + delay + lines.length * 90);
+  }
+  var heads = [].slice.call(document.querySelectorAll("main h1, main .lead, main h2"));
+  heads.forEach(function (el) { if (el.offsetParent) el.style.visibility = "hidden"; });
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); reveal(e.target, e.target.matches(".lead") ? 180 : 0); } }); }, { rootMargin: "0px 0px -10% 0px" });
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(function () { heads.forEach(function (el) { io.observe(el); }); });
+  // a language switch rewrites text: show anything still waiting so nothing stays hidden
+  new MutationObserver(function () { heads.forEach(function (el) { if (!el.dataset.lnDone) { el.style.visibility = ""; el.dataset.lnDone = "1"; } }); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  var imgs = document.querySelectorAll("main figure.win, main .media, main article figure, main .shot");
+  var io2 = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io2.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px" });
+  [].forEach.call(imgs, function (w) { w.classList.add("rvi"); io2.observe(w); });
+})();
