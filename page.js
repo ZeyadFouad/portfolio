@@ -13,9 +13,20 @@
     document.querySelectorAll("[data-lhref]").forEach(function (a) { a.setAttribute("href", a.getAttribute("href").replace(/lang=(en|ar)/, "lang=" + l)); });
     var b = document.getElementById("lang"); if (b) b.textContent = l === "ar" ? "EN" : "عربي";
     try { localStorage.setItem("zf-lang", l); } catch (e) {}
+    roll();
+  }
+  // buttons: on hover the label rolls up and a copy rolls in from below
+  function roll() {
+    document.querySelectorAll(".btn").forEach(function (el) {
+      if (el.children.length && !el.querySelector(".rl")) return;
+      var t = el.textContent.trim(); if (!t) return;
+      var cur = el.querySelector(".rl-i"); if (cur && cur.dataset.t === t) return;
+      el.innerHTML = '<span class="rl"><span class="rl-i"></span></span>'; var i = el.querySelector(".rl-i"); i.textContent = t; i.dataset.t = t;
+    });
   }
   var saved = "en"; try { saved = localStorage.getItem("zf-lang") || "en"; } catch (e) {}
   if (saved === "ar") lang("ar");
+  roll();
   document.getElementById("lang")?.addEventListener("click", function () { lang(d.lang === "ar" ? "en" : "ar"); });
   document.getElementById("theme")?.addEventListener("click", function () {
     var t = d.dataset.theme === "dark" ? "light" : "dark"; d.dataset.theme = t;
