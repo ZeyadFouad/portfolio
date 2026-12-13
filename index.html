@@ -391,10 +391,11 @@ input,textarea{cursor:text}
 }
 /* More projects: a stack that fans open (desktop with a mouse) */
 .mgrid.fan{display:block;position:relative;height:540px;margin-top:10px}
-.mgrid.fan .mc{position:absolute;left:50%;top:46%;width:300px;height:370px;margin:-185px 0 0 -150px;transition:border-color .3s;will-change:transform;cursor:default;box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 40px 60px -32px rgba(0,0,0,.55),0 12px 26px -14px rgba(0,0,0,.35)}
+.mgrid.fan .mc{contain:layout paint;backface-visibility:hidden;position:absolute;left:50%;top:46%;width:300px;height:370px;margin:-185px 0 0 -150px;transition:border-color .3s;will-change:transform;cursor:default;box-shadow:0 1px 0 rgba(255,255,255,.05) inset,0 40px 60px -32px rgba(0,0,0,.55),0 12px 26px -14px rgba(0,0,0,.35)}
 .mgrid.fan .mc:hover{transform:none}
 .mgrid.fan .mc .glr{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(300px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,var(--gl,0)),transparent 45%)}
 [data-theme=light] .mgrid.fan .mc .glr{background:radial-gradient(300px circle at var(--mx,50%) var(--my,0%),rgba(36,87,230,calc(var(--gl,0)*.5)),transparent 45%)}
+.mgrid.fan .mc .dim{position:absolute;inset:0;border-radius:inherit;background:var(--bg);opacity:0;pointer-events:none}
 .fanhint{text-align:center;font:500 12px var(--mono);color:var(--mut);margin-top:-6px;transition:opacity .6s}
 [lang=ar] .fanhint{font:700 14px "Amiri",serif}
 /* phones: a swipe row */
@@ -483,7 +484,7 @@ html:not([lang=ar]) h2,html:not([lang=ar]) .h2,html:not([lang=ar]) article h1{le
 <div class="bar"><span data-i="cvT">CV, December 2026</span><span style="display:flex;gap:8px"><a href="./media/Zeyad_Fouad_CV.pdf?v=12112320" download data-i="cvReq">Download PDF</a><button type="button" id="cvx" data-i="close">Close</button></span></div>
 <img src="media/cv.jpg?v=12112320" alt="Zeyad Fouad's one-page CV" decoding="async" fetchpriority="low">
 </div></div>
-<script src="./app.js?v=00488600" defer></script>
+<script src="./app.js?v=01c64174" defer></script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
