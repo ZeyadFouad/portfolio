@@ -27,6 +27,7 @@
   var saved = "en"; try { saved = localStorage.getItem("zf-lang") || "en"; } catch (e) {}
   if (saved === "ar") lang("ar");
   roll();
+  d.classList.remove("prear");
   document.getElementById("lang")?.addEventListener("click", function () { lang(d.lang === "ar" ? "en" : "ar"); });
   document.getElementById("theme")?.addEventListener("click", function () {
     var t = d.dataset.theme === "dark" ? "light" : "dark"; d.dataset.theme = t;
@@ -90,14 +91,14 @@ window.__fontsIn = !document.fonts ? Promise.resolve() : Promise.race([Promise.a
     var lines = [], top = null;
     [].forEach.call(el.querySelectorAll(".ln-w"), function (w) { var t = w.offsetTop; if (top === null || Math.abs(t - top) > 4) { lines.push([]); top = t; } lines[lines.length - 1].push(w.textContent); });
     el.innerHTML = lines.map(function (l, i) { return '<span class="ln-m"><span class="ln-i" style="transition-delay:' + (delay + i * 90) + 'ms">' + l.join(" ") + "</span></span>"; }).join("");
-    el.style.visibility = "";
+    el.style.opacity = "";
     requestAnimationFrame(function () { requestAnimationFrame(function () { el.classList.add("ln-on"); }); });
     var lang = document.documentElement.lang;
     setTimeout(function () { if (document.documentElement.lang === lang) el.innerHTML = html; el.classList.remove("ln-on"); }, 1300 + delay + lines.length * 90);
   }
   var heads = [].slice.call(document.querySelectorAll("main h1, main .lead, main h2"));
   // headings below the screen wait hidden; the ones already on screen keep their skeleton until fonts arrive
-  heads.forEach(function (el) { if (el.offsetParent && el.getBoundingClientRect().top > innerHeight) el.style.visibility = "hidden"; });
+  heads.forEach(function (el) { if (el.offsetParent && el.getBoundingClientRect().top > innerHeight) el.style.opacity = "0"; });
   var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { io.unobserve(e.target); reveal(e.target, e.target.matches(".lead") ? 180 : 0); } }); }, { rootMargin: "0px 0px -10% 0px" });
   window.__fontsIn.then(function () {
     var d = document.documentElement, had = d.classList.contains("sk");
@@ -105,7 +106,7 @@ window.__fontsIn = !document.fonts ? Promise.resolve() : Promise.race([Promise.a
     d.classList.add("skdone"); d.classList.remove("sk"); if (had) d.classList.add("skin");
   });
   // a language switch rewrites text: show anything still waiting so nothing stays hidden
-  new MutationObserver(function () { heads.forEach(function (el) { if (!el.dataset.lnDone) { el.style.visibility = ""; el.dataset.lnDone = "1"; } }); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  new MutationObserver(function () { heads.forEach(function (el) { if (!el.dataset.lnDone) { el.style.opacity = ""; el.dataset.lnDone = "1"; } }); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   var imgs = document.querySelectorAll("main figure.win, main .media, main article figure, main .shot");
   var io2 = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("in"); io2.unobserve(e.target); } }); }, { rootMargin: "0px 0px -8% 0px" });
   [].forEach.call(imgs, function (w) { w.classList.add("rvi"); io2.observe(w); });

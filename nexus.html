@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
+<script>try{if(localStorage.getItem("zf-lang")==="ar"){var h=document.documentElement;h.classList.add("prear");h.lang="ar";h.dir="rtl";["amiri-arabic-400-normal","aref-ruqaa-arabic-700-normal","aref-ruqaa-arabic-400-normal"].forEach(function(f){var l=document.createElement("link");l.rel="preload";l.as="font";l.type="font/woff2";l.crossOrigin="";l.href="/media/fonts/"+f+".woff2";document.head.appendChild(l)});setTimeout(function(){h.classList.remove("prear")},2500)}}catch(e){}</script>
+<style>html.prear body{visibility:hidden}</style>
 <title>Nexus RAG case study · Zeyad Fouad</title>
 <meta name="description" content="How Nexus RAG answers questions only from your documents: BM25 + dense search, fusion, cross-encoder re-ranking and a local Qwen2.5 model.">
 <link rel="canonical" href="https://zeyadfouad.dev/nexus.html">
@@ -14,8 +16,9 @@
 <meta property="og:image" content="https://zeyadfouad.dev/media/og-nexus.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("zf-theme")||"light"}catch(e){}</script><script>(function(){var d=document.documentElement;setTimeout(function(){if(!d.classList.contains("skdone"))d.classList.add("sk")},250);setTimeout(function(){d.classList.remove("sk")},4000)})()</script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@700&family=Schibsted+Grotesk:wght@400;600;700&family=JetBrains+Mono:wght@500&family=Aref+Ruqaa:wght@700&family=Amiri:wght@400;700&display=swap">
+<link rel="preload" as="font" type="font/woff2" href="/media/fonts/aref-ruqaa-latin-700-normal.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/media/fonts/schibsted-grotesk-latin-400-normal.woff2" crossorigin>
+<link rel="stylesheet" href="/media/fonts/fonts.css">
 <link rel="stylesheet" href="/page.css">
 </head>
 <body>
