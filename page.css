@@ -147,3 +147,17 @@ main img,main video{background:var(--skc)}
 .rl-i::after{content:attr(data-t);position:absolute;left:0;top:100%;white-space:nowrap}
 a:hover>.rl>.rl-i,button:hover>.rl>.rl-i,a:focus-visible>.rl>.rl-i{transform:translateY(-100%)}
 @media (prefers-reduced-motion:reduce){.rl-i{transition:none}}
+
+/* next project */
+.nextp{display:grid;grid-template-columns:1fr auto;gap:6px 24px;align-items:end;margin:80px 0 0;padding:28px 30px;border:1px solid var(--bd);border-radius:22px;text-decoration:none;color:inherit;transition:border-color .3s,transform .5s cubic-bezier(.2,.8,.2,1),background-color .3s}
+.nextp .eyebrow{grid-column:1/-1}
+.nextp strong{font:700 clamp(30px,5vw,52px)/1.05 "Aref Ruqaa",serif;letter-spacing:-.01em}
+.nextp .np-d{grid-column:1;color:var(--mut);font-size:16px}
+.nextp .np-a{grid-column:2;grid-row:2/4;align-self:center;font-size:34px;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.nextp:hover{border-color:var(--ink);transform:translateY(-3px)}
+.nextp:hover .np-a{transform:translateX(8px)}
+[dir=rtl] .nextp .np-a{transform:scaleX(-1)}
+[dir=rtl] .nextp:hover .np-a{transform:scaleX(-1) translateX(8px)}
+.nextp+.foot{margin-top:40px}
+@media (prefers-reduced-motion:reduce){.nextp,.nextp .np-a{transition:none}}
+html[lang=ar] .nextp .eyebrow{font:400 15px "Amiri",serif;letter-spacing:0}
