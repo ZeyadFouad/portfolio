@@ -1,3 +1,4 @@
+(function(){var t=document.documentElement.dataset.theme;if(t==="dark")document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){m.content="#09090b"})})();
 // shared behaviour for the inner pages: language + theme (same saved choices as the main site)
 (function () {
   var d = document.documentElement;
@@ -30,7 +31,7 @@
   d.classList.remove("prear");
   document.getElementById("lang")?.addEventListener("click", function () { lang(d.lang === "ar" ? "en" : "ar"); });
   document.getElementById("theme")?.addEventListener("click", function () {
-    var t = d.dataset.theme === "dark" ? "light" : "dark"; d.dataset.theme = t;
+    var t = d.dataset.theme === "dark" ? "light" : "dark"; d.dataset.theme = t; document.querySelectorAll('meta[name="theme-color"]').forEach(function (m) { m.content = t === "dark" ? "#09090b" : "#f2f4fa"; });
     try { localStorage.setItem("zf-theme", t); } catch (e) {}
   });
 })();
