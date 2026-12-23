@@ -55,8 +55,8 @@ h1,h2,h3,p{margin:0}
 #gl{position:fixed;top:0;left:0;width:100vw;height:100vh;height:100lvh;display:block;z-index:0;pointer-events:none;transform:translateZ(0);opacity:0;transition:opacity 1.2s ease}#gl.on{opacity:1}
 main,header,footer{position:relative;z-index:1}
 [lang=ar] body{font-family:"Amiri",serif;font-size:19px;line-height:1.75}
-[lang=ar] .px,[lang=ar] .h2,[lang=ar] .pc h3,[lang=ar] .panel h3,[lang=ar] .note b,[lang=ar] .now-line,[lang=ar] .track,[lang=ar] .chip{font-family:"Aref Ruqaa",serif;font-weight:700;letter-spacing:0;line-height:1.15}
-[lang=ar] .btn,[lang=ar] .pill nav a,[lang=ar] .say,[lang=ar] .stk,[lang=ar] .wins b,[lang=ar] .obj .tag{font-family:"Aref Ruqaa",serif;font-weight:500}
+[lang=ar] .px,[lang=ar] .h2,[lang=ar] .pc h3,[lang=ar] .panel h3,[lang=ar] .note b,[lang=ar] .now-line,[lang=ar] .chip{font-family:"Aref Ruqaa",serif;font-weight:700;letter-spacing:0;line-height:1.15}
+[lang=ar] .btn,[lang=ar] .pill nav a,[lang=ar] .say,[lang=ar] .wins b,[lang=ar] .obj .tag{font-family:"Aref Ruqaa",serif;font-weight:500}
 [lang=ar] .mono{font-family:var(--mono)}
 [lang=ar] .sg h3,[lang=ar] .mono[data-i]{font-family:"Amiri",serif;letter-spacing:0;font-weight:700}[lang=ar] .sg h3{font-size:17px}[lang=ar] p.mono[data-i]{font-size:15px}
 [lang=ar] .pipe,[lang=ar] .sg li,[lang=ar] .mc .tags span,[lang=ar] .pipe span,[lang=ar] .foot .mail{unicode-bidi:isolate;direction:ltr}
@@ -64,8 +64,8 @@ main,header,footer{position:relative;z-index:1}
 </style>
 <style id="ruqaa">
 :root{--px:"Aref Ruqaa",serif}
-.px,.h2,.pc h3,.panel h3,.note b,.now-line,.track,.chip,.mc h3,.sg h3,.post h3,.mnav nav a{letter-spacing:0;line-height:1.15}
-.btn,.pill nav a,.say,.stk,.wins b,.obj .tag{font-family:"Aref Ruqaa",serif}
+.px,.h2,.pc h3,.panel h3,.note b,.now-line,.chip,.mc h3,.sg h3,.post h3,.mnav nav a{letter-spacing:0;line-height:1.15}
+.btn,.pill nav a,.say,.wins b,.obj .tag{font-family:"Aref Ruqaa",serif}
 #type{font-family:"Aref Ruqaa",serif!important;font-weight:700;letter-spacing:0}
 @font-face{font-family:"ZPix";src:url(media/zpix2.woff2) format("woff2");font-weight:100 900;unicode-range:U+0046,U+005A;font-display:block}
 html:not([lang=ar]) h1.big.px,html:not([lang=ar]) .pill .brand{font-family:"ZPix","Pixelify Sans",monospace!important;line-height:.86;letter-spacing:-.01em}
@@ -271,26 +271,55 @@ body::after{content:"";position:fixed;inset:0;z-index:200;pointer-events:none;op
 
 <style>
 .about{position:relative}
-.about-hd{display:flex;align-items:center;gap:16px}.abar{flex:1;max-width:240px;height:3px;border-radius:3px;background:var(--line2);overflow:hidden}.abar i{display:block;height:100%;width:100%;background:var(--blue);transform-origin:left;transform:scaleX(0)}[dir=rtl] .abar i{transform-origin:right}
-@media (max-width:900px){.abar{display:none}}
-.about-in{min-height:100svh;display:grid;align-content:center;gap:40px;overflow:hidden}
-.track{display:flex;align-items:center;gap:.5em;white-space:nowrap;font-size:clamp(44px,6.2vw,96px);font-weight:600;letter-spacing:-.03em;will-change:transform;padding-left:6vw}
-.track>*{flex:none}
-.stk{display:inline-flex;align-items:center;gap:.25em;font:600 .26em var(--sans);letter-spacing:0;padding:.55em .9em;border-radius:999px;border:1px solid var(--bd);background:var(--card);transform:rotate(var(--r));vertical-align:middle}
-.stk i{display:grid;place-items:center;width:1.9em;height:1.9em;border-radius:50%;font-style:normal;color:var(--acc-ink);font-family:var(--px)}
-@media (max-width:760px){.track{white-space:normal;flex-wrap:wrap;font-size:34px;padding:0 20px;row-gap:14px}.track>*{flex:0 1 auto}}
+.about-in{min-height:100svh;display:grid;align-items:center;overflow:hidden;padding:96px 0 40px}
+.ab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.02fr);gap:40px;align-items:center;width:100%}
+.ab .h2{margin-top:10px;font-size:clamp(27px,3vw,43px)}.ab-t{position:relative;z-index:2}[lang=ar] .ab .h2{font:700 clamp(32px,3vw,43px)/1.35 "Aref Ruqaa",serif}
+.ab .h2{max-width:none;white-space:nowrap}.abl h3{text-wrap:balance}
+.abl{list-style:none;margin:24px 0 0;padding:0}
+.abl li{position:relative;padding:11px 0 11px 26px;color:var(--mut);opacity:.7;transition:opacity .4s,color .4s}[dir=rtl] .abl li{padding:9px 26px 9px 0}
+.abl li::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:3px;background:var(--blue);transform:scaleY(0);transform-origin:50% 0;transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.abl li.was{opacity:1}.abl li.on{opacity:1;color:var(--ink)}.abl li.on::before{transform:none}
+.abl h3{font:400 clamp(25px,2.15vw,31px)/1.25 "Aref Ruqaa",serif}[lang=ar] .abl h3{font:700 clamp(22px,1.8vw,25px)/1.5 "Amiri",serif}
+.abd{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.2,.8,.2,1)}.abd>div{overflow:hidden;visibility:hidden;transition:visibility 0s .4s}
+.abl li.on .abd{grid-template-rows:1fr}.abl li.on .abd>div{visibility:visible;transition:none}
+.abd p{padding-top:8px;font-size:17px;line-height:1.5;color:var(--mut);max-width:44ch}[lang=ar] .abd p{font:400 20px/1.6 "Amiri",serif}
+.abd a{display:inline-block;margin:8px 0 6px;color:var(--blue);font:600 15px var(--sans);text-underline-offset:4px}[lang=ar] .abd a{font:700 17px "Amiri",serif}
+/* the stack */
+.ab-s{--g:112px;--k:1.1;height:min(640px,72svh);display:grid;place-items:center;perspective:2400px}
+.iso-w{--y:150px;transform:scale(var(--k)) translateY(var(--y)) rotateX(57deg);transform-style:preserve-3d}
+.iso{position:relative;width:380px;height:250px;transform-style:preserve-3d;transform:rotate(-42deg)}
+.pl{position:absolute;inset:0;border-radius:22px;border:1.5px solid var(--blue);background:var(--card2);box-shadow:-11px 11px 0 -1px color-mix(in srgb,var(--blue) 30%,var(--bg));transform:translateZ(calc(var(--i)*var(--g)))}
+.pl em{position:absolute;left:24px;bottom:12px;font:500 14px var(--mono);color:var(--blue)}
+.pl svg{position:absolute;inset:0 0 26px;width:100%;height:calc(100% - 22px)}.pl path{fill:none;stroke:var(--blue);stroke-width:1.6;opacity:.45;stroke-dasharray:1}.pl circle{fill:var(--blue);transform-box:fill-box;transform-origin:50% 50%}
+.p1 p{position:relative;display:flex;justify-content:space-between;align-items:center;margin:0 24px;padding:12px 0;border-bottom:1px solid var(--line2);font:500 17px var(--mono);color:var(--ink)}.p1 p:first-child{margin-top:18px}
+.p1 b{font-weight:500;white-space:nowrap}.p1 i{font-style:normal;font-size:14px;padding:4px 10px;border-radius:99px;background:var(--blue);color:#fff}[data-theme=dark] .p1 i{color:#0b0b0d}
+.p2{background:var(--blue)}.p2 em{color:#fff}.p2 u{position:absolute;border-radius:10px;background:rgba(255,255,255,.28)}.p2 u.f{background:#fff}[data-theme=dark] .p2 em{color:#0b0b0d}
+.p3>div{position:absolute;inset:22px 26px 42px;display:grid;grid-template-columns:repeat(5,1fr);place-items:center}.p3 i{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:color-mix(in srgb,var(--blue) 30%,var(--card2));font:700 22px/1 var(--sans);font-style:normal;color:#fff}.p3 i.w{background:var(--lime);color:var(--acc-ink)}
+.pk{position:absolute;left:-26px;bottom:-26px;width:14px;height:14px;background:var(--lime);opacity:0;transform:translateZ(0)}
+.live .pk{animation:pk 2.7s linear infinite;animation-delay:calc(var(--n)*.9s)}@keyframes pk{0%,12%{opacity:0;transform:translateZ(0)}24%,88%{opacity:1}100%{opacity:0;transform:translateZ(calc(var(--g)*3 + 20px))}}
+@media (min-width:901px) and (max-height:800px){.ab-s{--k:.86}.abl{margin-top:20px}.abl li{padding-block:7px}.about-in{padding:84px 0 20px}.ab .h2{font-size:min(38px,3.4vw)}[lang=ar] .ab .h2{font-size:36px}}
+@media (min-width:901px) and (max-width:1180px){.ab-s{--k:.84}}
+@media (max-width:900px){.about-in{padding:84px 0 16px;align-items:start}.ab{grid-template-columns:minmax(0,1fr);gap:0}.ab-s{--k:.6;height:39svh;min-height:270px;order:-1}.ab .mono{display:none}.ab .h2{font-size:29px;margin:0}[lang=ar] .ab .h2{font-size:27px;line-height:1.4}[lang=ar] .abl h3{font-size:21px}.abl{margin-top:10px}.abl li{padding-block:6px}.abl h3{font-size:22px}.abd p{font-size:16px;padding-top:4px}[lang=ar] .abd p{font-size:18px;line-height:1.5}}
+@media (max-width:900px) and (max-height:720px){.ab-s{--k:.38;height:36svh;min-height:220px}.ab .h2{font-size:25px}.abl h3{font-size:19px}[lang=ar] .abl h3{font-size:19px;line-height:1.35}[lang=ar] .abd p{font-size:17px;line-height:1.4;padding-top:2px}.abd a{margin:4px 0 2px}.abl li,[dir=rtl] .abl li{padding-block:4px}}
+.still .pk{display:none}.ab.still .abl li{opacity:1;color:var(--ink)}.ab.still .abd{grid-template-rows:1fr}.ab.still .abd>div{visibility:visible}
 </style>
 <section class="about" id="about">
-<div class="about-in">
-<div class="wrap about-hd"><p class="mono" data-i="pAbout">/about</p><div class="abar" aria-hidden="true"><i id="abar"></i></div></div>
-<div class="track" id="track">
-<span data-i="t1">I build AI products</span><span class="stk" style="--r:-6deg"><i style="background:var(--lime)">RAG</i><span data-i="t2">LLMs, RAG, agents</span></span>
-<span data-i="t3">end to end, from the model</span><span class="stk" style="--r:5deg"><i style="background:var(--blue);color:#fff">{ }</i><span data-i="t4">Full-stack intern at Raya</span></span>
-<span data-i="t5">to the API and the screen,</span><span class="stk" style="--r:-4deg"><i style="background:var(--lilac)">ع</i><span data-i="t6">Arabic + English</span></span>
-<span data-i="t7">and I ship them until</span><span class="stk" style="--r:6deg"><i style="background:var(--lime)">1</i><span data-i="t8">FIKRA 2026 winner</span></span>
-<span data-i="t9">real people use them.</span>
-</div>
-</div>
+<div class="about-in"><div class="wrap ab" id="ab">
+<div class="ab-t"><p class="mono" data-i="pAbout">/about</p><h2 class="h2" data-i="abH">I build the whole thing.</h2>
+<ol class="abl">
+<li><h3 data-i="ab1">I start with the model.</h3><div class="abd"><div><p data-i="ab1p">X-STACK explains every alert it raises. Nexus RAG says so when it can't find an answer.</p><a href="./xstack.html" data-i="ab1a">See X-STACK →</a></div></div></li>
+<li><h3 data-i="ab2">Then I connect it to everything else.</h3><div class="abd"><div><p data-i="ab2p">Files, bookings and notifications on a live tutoring platform. That's my work at Raya Digital.</p><a href="#now" data-i="ab2a">See the work →</a></div></div></li>
+<li><h3 data-i="ab3">Then I make it easy to use.</h3><div class="abd"><div><p data-i="ab3p">In Arabic and English. Tamkeen lets students try 15 jobs before their first one.</p><a href="./tamkeen.html" data-i="ab3a">See Tamkeen →</a></div></div></li>
+<li><h3 data-i="ab4">And I keep going until people use it.</h3><div class="abd"><div><p data-i="ab4p">ZTutor is live, and Tamkeen won 1st place at FIKRA 2026 against teams from more than 17 universities.</p><a href="#contact" data-i="ab4a">Have an idea? Let's talk →</a></div></div></li>
+</ol></div>
+<div class="ab-s" dir="ltr" aria-hidden="true"><div class="iso-w"><div class="iso">
+<div class="pl p0" style="--i:0"><svg viewBox="0 0 380 250"><path pathLength="1" d="M52 62L144 40"/><path pathLength="1" d="M52 62L144 97"/><path pathLength="1" d="M52 62L144 153"/><path pathLength="1" d="M52 62L144 210"/><path pathLength="1" d="M52 125L144 40"/><path pathLength="1" d="M52 125L144 97"/><path pathLength="1" d="M52 125L144 153"/><path pathLength="1" d="M52 125L144 210"/><path pathLength="1" d="M52 188L144 40"/><path pathLength="1" d="M52 188L144 97"/><path pathLength="1" d="M52 188L144 153"/><path pathLength="1" d="M52 188L144 210"/><path pathLength="1" d="M144 40L236 40"/><path pathLength="1" d="M144 40L236 97"/><path pathLength="1" d="M144 40L236 153"/><path pathLength="1" d="M144 40L236 210"/><path pathLength="1" d="M144 97L236 40"/><path pathLength="1" d="M144 97L236 97"/><path pathLength="1" d="M144 97L236 153"/><path pathLength="1" d="M144 97L236 210"/><path pathLength="1" d="M144 153L236 40"/><path pathLength="1" d="M144 153L236 97"/><path pathLength="1" d="M144 153L236 153"/><path pathLength="1" d="M144 153L236 210"/><path pathLength="1" d="M144 210L236 40"/><path pathLength="1" d="M144 210L236 97"/><path pathLength="1" d="M144 210L236 153"/><path pathLength="1" d="M144 210L236 210"/><path pathLength="1" d="M236 40L328 90"/><path pathLength="1" d="M236 40L328 160"/><path pathLength="1" d="M236 97L328 90"/><path pathLength="1" d="M236 97L328 160"/><path pathLength="1" d="M236 153L328 90"/><path pathLength="1" d="M236 153L328 160"/><path pathLength="1" d="M236 210L328 90"/><path pathLength="1" d="M236 210L328 160"/><circle cx="52" cy="62" r="11"/><circle cx="52" cy="125" r="11"/><circle cx="52" cy="188" r="11"/><circle cx="144" cy="40" r="11"/><circle cx="144" cy="97" r="11"/><circle cx="144" cy="153" r="11"/><circle cx="144" cy="210" r="11"/><circle cx="236" cy="40" r="11"/><circle cx="236" cy="97" r="11"/><circle cx="236" cy="153" r="11"/><circle cx="236" cy="210" r="11"/><circle cx="328" cy="90" r="11"/><circle cx="328" cy="160" r="11"/></svg><em>model</em></div>
+<div class="pl p1" style="--i:1"><p><b>POST /upload</b><i>200</i></p><p><b>POST /bookings</b><i>200</i></p><p><b>POST /notify</b><i>200</i></p><em>api</em></div>
+<div class="pl p2" style="--i:2"><u class="f" style="left:24px;top:22px;width:110px;height:16px"></u><u style="left:300px;top:20px;width:56px;height:20px"></u><u style="left:24px;top:56px;width:160px;height:84px"></u><u style="left:196px;top:56px;width:160px;height:84px"></u><u class="f" style="left:24px;top:152px;width:332px;height:44px"></u><em>screen</em></div>
+<div class="pl p3" style="--i:3"><div><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class=w>1</i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><em>people</em></div>
+<b class="pk" style="--n:0"></b><b class="pk" style="--n:1"></b><b class="pk" style="--n:2"></b>
+</div></div></div>
+</div></div>
 </section>
 
 <style>
@@ -544,7 +573,7 @@ body{background-color:var(--tone,var(--bg));transition:background-color 1.2s eas
 <div class="bar"><span data-i="cvT">CV, December 2026</span><span style="display:flex;gap:8px"><a href="./media/Zeyad_Fouad_CV.pdf?v=12112320" download data-i="cvReq">Download PDF</a><button type="button" id="cvx" data-i="close">Close</button></span></div>
 <img id="cvi" data-src="media/cv.jpg?v=12142000" alt="Zeyad Fouad's one-page CV" width="935" height="1210" decoding="async" fetchpriority="low">
 </div></div>
-<script type="module" src="./app.js?v=3f629952"></script>
+<script type="module" src="./app.js?v=248fd11e"></script>
 <script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
