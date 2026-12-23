@@ -38,8 +38,20 @@
 <h1>X-STACK NIDS</h1>
 <p class="lead" data-ar="نظام كشف تسلل في الشبكات يلاحظ عندما تتغير الهجمات، ويشرح سبب كل تنبيه.">A network intrusion detector that notices when attacks change, and explains every alert.</p>
 <div class="badges"><span class="badge"><i></i><span data-ar="بحث + كود">Research + code</span></span><span class="badge" data-ar="المرحلة 1 من 5 مكتملة">Phase 1 of 5 done</span><span class="badge" data-ar="المشرفة: د. ماريا سيلفي بوسبا داس">Supervisor: Dr. Maria Selvi Puspa Dass</span></div>
-<div class="btns"><a class="btn p" href="/media/X-STACK_NIDS_Research.pdf" target="_blank" rel="noopener" data-ar="اقرأ البحث ↗">Read the paper ↗</a><a class="btn" href="https://github.com/ZeyadFouad/xstack-nids" target="_blank" rel="noopener" data-ar="الكود على GitHub ↗">Code on GitHub ↗</a><a class="btn" href="/writing/concept-drift.html" data-ar="ما هو انحراف المفهوم؟">What is concept drift?</a></div>
+<div class="btns"><a class="btn p" href="#lab" data-ar="جرّب مختبر الانحراف">Try the drift lab</a><a class="btn" href="/media/X-STACK_NIDS_Research.pdf" target="_blank" rel="noopener" data-ar="اقرأ البحث ↗">Read the paper ↗</a><a class="btn" href="https://github.com/ZeyadFouad/xstack-nids" target="_blank" rel="noopener" data-ar="الكود على GitHub ↗">Code on GitHub ↗</a><a class="btn" href="/writing/concept-drift.html" data-ar="ما هو انحراف المفهوم؟">What is concept drift?</a></div>
 
+</div>
+
+<section id="lab">
+<div class="wrap" style="padding:0">
+<h2 data-ar="مختبر الانحراف">Drift lab</h2>
+<p data-ar="هذا نموذج صغير تدرّب للتو في متصفحك على اكتشاف نوع واحد من الهجمات. غيّر الهجوم وراقب ما يحدث، ثم أعد تدريبه.">This is a small model that just trained in your browser to spot one kind of attack. Change the attack and watch what happens, then retrain it.</p>
+</div>
+<div id="labapp" style="min-height:640px"></div>
+<div class="wrap" style="padding:0"><p style="color:var(--mut);font-size:16px" data-ar="الحركة هنا مصطنعة، وهذا ليس X-STACK نفسه، لكن الحسابات حقيقية: التدريب وPSI وSHAP تعمل كلها على جهازك. لاحظ أن الدقة تبدأ بالانخفاض قبل الإنذارات بقليل. تقصير هذا التأخير، وسبقه إن أمكن، هو هدف X-STACK.">The traffic is made up and this isn't X-STACK itself, but the maths is real: training, PSI and SHAP all run on your device. Notice that accuracy starts to fall a little before the alarms go off. Shortening that delay, and getting ahead of it where possible, is what X-STACK is for.</p></div>
+</section>
+
+<div class="wrap" style="padding:0">
 <h2 data-ar="المشكلة">The problem</h2>
 <p data-ar="أنظمة كشف التسلل التي تعمل بالذكاء الاصطناعي تُدرَّب مرة واحدة ثم تتقادم ببطء. المهاجمون يغيّرون أدواتهم، والاستخدام العادي للشبكة يتغير، فتنخفض الدقة دون أن يلاحظ أحد. هذا يسمى انحراف المفهوم.">AI intrusion detectors are trained once, then slowly go stale. Attackers change their tools, normal network use shifts, and accuracy drops without anyone noticing. This is called concept drift.</p>
 <p data-ar="والمشكلة الثانية أنها صناديق سوداء: تحظر اتصالًا دون أن تقول لماذا. النتيجة إما هجمات تمر دون اكتشاف، أو سيل من الإنذارات الكاذبة يُرهق فرق الأمن.">The second problem is that they're black boxes: they block a connection without saying why. The result is either missed attacks, or a flood of false alarms that wears out security teams.</p>
@@ -93,5 +105,6 @@
 </div>
 </main>
 <script src="/page.js"></script>
+<script type="module" src="/lab.js"></script>
 </body>
 </html>
